@@ -69,17 +69,16 @@ npm run lint
 
 ## Deploying to GitHub Pages
 
-1. Initialize Git (if not already initialized) and push to a GitHub repository on the `main` branch:
+1. Push to a GitHub repository on the `portfolio` branch:
    ```bash
-   git init
    git add .
-   git commit -m "Initial structured portfolio"
-   git branch -M main
+   git commit -m "chore: update workflow for portfolio branch"
+   git branch -M portfolio
    git remote add origin https://github.com/tehrimm/<your-repo-name>.git
-   git push -u origin main
+   git push -u origin portfolio
    ```
 2. On GitHub, open **Settings → Pages**.
 3. Under **Build and deployment → Source**, select **GitHub Actions**.
-4. Every push to `main` will automatically build `dist/` and publish the site.
+4. Every push to `portfolio` will automatically build `dist/` and publish the site.
 
 > Hash routing (`#/projects`, `#/project/hidden-pantry`, etc.) and relative asset paths (`base: './'`) are pre-configured so the site works out of the box whether hosted at `https://tehrimm.github.io/` or `https://tehrimm.github.io/<repo-name>/`.
