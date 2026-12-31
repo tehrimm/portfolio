@@ -5,7 +5,17 @@ const MOBILE_THREAD =
   'M 98 375 C 50 370 30 360 30 330 V 234 Q 30 202 62 202 H 1138 Q 1170 202 1170 234 V 468 Q 1170 500 1138 500 H 62 Q 30 500 30 468 V 420 C 30 402 48 392 68 398 C 250 430 850 430 1165 500 C 1180 510 1170 535 1170 558 V 814 Q 1170 846 1138 846 H 62 Q 30 846 30 814 V 560 Q 30 530 62 530 H 1138 Q 1170 530 1170 558 C 1170 390 1140 255 1100 194';
 
 const HOME_THREAD =
-  'M 323 539 C 311 535 307 525 315 518 C 325 509 338 519 332 529 C 328 536 319 534 318 527 C 320 550 337 562 355 552 C 373 542 385 526 390 526 C 412 538 431 516 416 501 C 404 489 388 503 396 515 C 409 535 439 527 453 508 C 470 485 449 468 433 480 C 419 490 430 510 447 506 C 470 500 481 478 501 480 C 522 482 523 507 504 514 C 485 521 474 500 489 490 C 506 478 527 495 542 509 C 559 525 582 522 594 505 C 607 487 589 469 574 479 C 558 490 572 509 587 505 C 607 501 621 479 641 480 C 662 481 665 505 647 513 C 628 521 616 501 630 490 C 650 475 669 493 685 507 C 704 524 725 515 734 498 C 744 479 727 464 711 475 C 696 485 708 504 724 500 C 748 493 763 473 784 477 C 806 481 808 504 789 512 C 770 520 758 501 773 489 C 791 475 812 492 829 506 C 849 523 872 511 879 493 C 886 474 869 462 853 473 C 837 484 849 501 864 497 C 886 491 901 468 922 470 C 943 472 946 496 927 504 C 908 512 896 493 911 481 C 930 466 951 483 968 497 C 988 514 1010 501 1016 483 C 1022 464 1004 453 989 465 C 974 477 987 493 1002 488 C 1023 482 1037 458 1059 460 C 1080 462 1083 486 1064 494 C 1045 502 1033 483 1048 471 C 1065 457 1083 472 1094 338';
+  'M 252 721 C 308 737 325 705 389 699 C 451 693 478 739 543 716 C 606 694 622 642 680 628 C 739 614 773 669 833 650 C 892 632 902 576 951 553 C 1000 530 1038 558 1073 515 C 1105 475 1088 402 1118 340 C 1141 294 1150 228 1173 169';
+
+const HOME_THREAD_BACK =
+  'M 235 719 C 245 726 256 729 268 725 M 1164 165 C 1173 171 1181 174 1189 169';
+
+const HOME_THREAD_FRONT = [
+  'M 230 735 C 219 731 215 721 220 714 C 226 706 238 708 243 716 C 248 724 245 734 237 738 C 229 742 220 736 222 728 C 224 721 234 719 239 724 C 245 730 241 739 234 742 C 226 746 216 741 216 733 C 215 725 224 718 232 721 C 240 724 243 735 238 742 C 233 750 220 750 215 741',
+  'M 1195 155 C 1184 151 1181 141 1187 134 C 1194 126 1207 130 1212 138 C 1217 147 1213 157 1205 160 C 1197 163 1188 156 1191 148 C 1194 141 1204 140 1209 146 C 1214 153 1208 162 1200 164 C 1191 166 1183 158 1185 150 C 1187 142 1197 138 1204 143 C 1212 148 1211 159 1205 164',
+  'M 226 735 C 222 731 224 726 229 726 C 234 726 236 731 232 734 C 228 736 225 733 228 730 C 231 728 236 731 236 735 C 236 740 230 743 226 740',
+  'M 1191 155 C 1187 151 1189 146 1194 146 C 1199 146 1201 151 1197 154 C 1193 156 1190 153 1193 150 C 1196 148 1201 151 1201 155 C 1201 160 1195 163 1191 160',
+];
 
 function HumanHand({ className, flip = false, gradientId, tone = 'neutral' }) {
   const palette =
@@ -208,22 +218,11 @@ function ContactString() {
 }
 
 function HomeString() {
-  const handLoops = [
-    'M 323 539 C 311 534 308 524 315 518 C 324 510 336 518 332 527 C 328 535 319 533 318 526 C 318 521 324 519 328 523',
-    'M 300 658 C 290 654 289 644 297 640 C 306 636 314 645 310 653 C 306 661 296 660 295 653 C 294 648 300 646 304 650',
-    'M 269 713 C 259 710 256 700 264 695 C 273 690 282 698 278 706 C 274 714 265 713 264 706 C 263 702 269 700 273 704',
-    'M 198 729 C 188 726 186 716 193 711 C 202 706 211 714 207 722 C 203 730 194 729 193 722 C 192 718 198 716 202 720',
-    'M 1094 338 C 1084 335 1080 325 1087 318 C 1095 310 1107 318 1104 327 C 1101 335 1092 333 1091 326 C 1090 322 1096 319 1100 323',
-    'M 1152 171 C 1142 168 1139 158 1147 153 C 1156 148 1164 156 1160 164 C 1157 172 1148 171 1147 164 C 1146 160 1152 158 1156 162',
-    'M 1195 155 C 1185 152 1182 142 1190 137 C 1199 132 1207 140 1203 148 C 1200 156 1191 155 1190 148 C 1189 144 1195 142 1199 146',
-    'M 1234 155 C 1224 152 1221 142 1229 137 C 1238 132 1246 140 1242 148 C 1239 156 1230 155 1229 148 C 1228 144 1234 142 1238 146',
-  ];
-
   return (
     <>
       <svg
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[5] hidden h-full w-full opacity-75 lg:block"
+        className="pointer-events-none absolute inset-0 z-0 hidden h-full w-full opacity-90 lg:block"
         viewBox="0 0 1440 900"
         preserveAspectRatio="none"
         fill="none"
@@ -238,10 +237,17 @@ function HomeString() {
           </filter>
         </defs>
         <path
+          d={HOME_THREAD_BACK}
+          stroke="#ff2a4b"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path
           d={HOME_THREAD}
           stroke="#ff2a4b"
-          strokeOpacity=".22"
-          strokeWidth="7"
+          strokeOpacity=".2"
+          strokeWidth="4"
           strokeLinecap="round"
           strokeLinejoin="round"
           filter="url(#homeRedGlow)"
@@ -249,17 +255,17 @@ function HomeString() {
         <path
           d={HOME_THREAD}
           stroke="#ff2a4b"
-          strokeWidth="2.4"
+          strokeWidth="1.8"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
       </svg>
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 hidden lg:block">
         <HomeHand
-          className="bottom-0 left-0 h-[43.2%] w-[24.5%]"
+          className="bottom-[1.5%] left-[1.5%] h-[43.2%] w-[24.5%]"
         />
         <HomeHand
-          className="right-0 top-0 h-[41.1%] w-[26%]"
+          className="right-[1.5%] top-[1.5%] h-[41.1%] w-[26%]"
           flip
         />
       </div>
@@ -270,16 +276,36 @@ function HomeString() {
         preserveAspectRatio="none"
         fill="none"
       >
-        {handLoops.map((path, index) => (
-          <path
+        {HOME_THREAD_FRONT.map((path, index) => (
+          <g
             key={index}
-            d={path}
-            stroke="#ff2a4b"
-            strokeWidth="3"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            filter="url(#homeRedGlow)"
-          />
+            transform={
+              index % 2 === 0 ? 'translate(22 -14)' : 'translate(-22 14)'
+            }
+          >
+            <path
+              d={path}
+              stroke="#35151f"
+              strokeWidth="4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <path
+              d={path}
+              stroke="#f12c49"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              filter="url(#homeRedGlow)"
+            />
+            <path
+              d={path}
+              stroke="#ffc2cb"
+              strokeOpacity=".72"
+              strokeWidth=".65"
+              strokeLinecap="round"
+            />
+          </g>
         ))}
       </svg>
       <div className="lg:hidden">
