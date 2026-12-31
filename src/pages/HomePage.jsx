@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowUpRight,
   ChevronRight,
@@ -19,6 +19,12 @@ import { FoldSend } from '../components/ui/FoldSend';
 import { PROJECTS, PROJECT_CATEGORIES } from '../data/projects';
 import { PROFILE, SKILLS } from '../data/profile';
 
+const HERO_PHRASES = [
+  { prefix: 'Building ', highlight: 'thoughtful', suffix: ' software for real-world impact.' },
+  { prefix: 'Designing ', highlight: 'intuitive', suffix: ' experiences people love to use.' },
+  { prefix: 'Turning ', highlight: 'bold', suffix: ' ideas into useful digital products.' },
+];
+
 export function HomePage({
   theme,
   onNavigate,
@@ -27,6 +33,36 @@ export function HomePage({
   onCopyEmail,
 }) {
   const [categoryFilter, setCategoryFilter] = useState('All');
+  const [phraseIndex, setPhraseIndex] = useState(0);
+  const [typedText, setTypedText] = useState('');
+  const [isDeleting, setIsDeleting] = useState(false);
+  const phrase = HERO_PHRASES[phraseIndex];
+  const fullPhrase = `${phrase.prefix}${phrase.highlight}${phrase.suffix}`;
+
+  useEffect(() => {
+    const isComplete = typedText === fullPhrase;
+    const isEmpty = typedText.length === 0;
+    const delay = isDeleting ? (isEmpty ? 400 : 35) : isComplete ? 1400 : 65;
+    const timeout = window.setTimeout(() => {
+      if (!isDeleting) {
+        if (isComplete) {
+          setIsDeleting(true);
+          return;
+        }
+        setTypedText(fullPhrase.slice(0, typedText.length + 1));
+        return;
+      }
+
+      if (isEmpty) {
+        setIsDeleting(false);
+        setPhraseIndex((index) => (index + 1) % HERO_PHRASES.length);
+        return;
+      }
+      setTypedText((current) => current.slice(0, -1));
+    }, delay);
+
+    return () => window.clearTimeout(timeout);
+  }, [fullPhrase, isDeleting, typedText]);
 
   const featuredProjects = useMemo(
     () => PROJECTS.filter((p) => p.featured),
@@ -40,6 +76,11 @@ export function HomePage({
       ),
     [categoryFilter]
   );
+  const visiblePrefix = typedText.slice(0, phrase.prefix.length);
+  const highlightStart = phrase.prefix.length;
+  const highlightEnd = highlightStart + phrase.highlight.length;
+  const visibleHighlight = typedText.slice(highlightStart, highlightEnd);
+  const visibleSuffix = typedText.slice(highlightEnd);
 
   return (
     <div className="animate-fade-in">
@@ -53,21 +94,30 @@ export function HomePage({
               Available for Opportunities · Islamabad, PK
             </div>
 
-            <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white leading-[1.05]">
-              Crafting{' '}
-              <span
-                className="text-transparent bg-clip-text"
-                style={{
-                  backgroundImage: `linear-gradient(120deg, ${theme.secondary}, ${theme.primary}, ${theme.accent})`,
-                }}
-              >
-                expressive
-              </span>{' '}
-              software & digital interfaces.
+            <h1
+              className="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white leading-[1.05]"
+              aria-label={fullPhrase}
+            >
+              <span aria-hidden="true">
+                {visiblePrefix}
+                <span
+                  className="select-none text-transparent bg-clip-text"
+                  style={{
+                    backgroundImage: `linear-gradient(120deg, ${theme.secondary}, ${theme.primary}, ${theme.accent})`,
+                  }}
+                >
+                  {visibleHighlight}
+                </span>
+                {visibleSuffix}
+                <span
+                  className="ml-1 inline-block h-[0.78em] w-[0.065em] animate-pulse bg-current align-[-0.08em]"
+                  aria-hidden="true"
+                />
+              </span>
             </h1>
 
             <p className="text-base sm:text-lg text-zinc-400 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-              Hi, I&apos;m <strong className="text-white">{PROFILE.name}</strong> — a Software Engineering student at {PROFILE.university} blending code architecture, on-device AI, and refined UI/UX design.
+              Hi, I&apos;m <strong className="text-white">{PROFILE.name}</strong> — a software engineer and UI/UX designer focused on thoughtful digital products, on-device AI, and human-centered design.
             </p>
 
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
@@ -91,25 +141,27 @@ export function HomePage({
             </div>
 
             {/* Quick metrics row */}
-            <div className="grid grid-cols-3 gap-4 max-w-md mx-auto lg:mx-0 pt-6 border-t border-white/10">
-              <div className="w-full md:w-96">
+            <div
+              className="flex flex-wrap items-start gap-x-8 gap-y-4 max-w-md mx-auto lg:mx-0 pt-6 border-t border-white/10"
+            >
+              <div>
                 <p className="font-display text-2xl font-bold text-white">
-                  {PROJECTS.length}+
+                  {featuredProjects.length}+
                 </p>
                 <p className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
                   Projects
                 </p>
               </div>
               <div>
-                <p className="font-display text-2xl font-bold text-white">2nd</p>
+                <p className="font-display text-2xl font-bold text-white">2nd Place</p>
                 <p className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
-                  Nationwide
+                  National SE · 2022
                 </p>
               </div>
               <div>
                 <p className="font-display text-2xl font-bold text-white">2026</p>
                 <p className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
-                  Air Univ.
+                  BS Software Eng.
                 </p>
               </div>
             </div>
@@ -125,18 +177,20 @@ export function HomePage({
       {/* Featured Projects Flex Carousel */}
       <section className="py-14 border-t border-white/[0.06]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-6 flex flex-wrap items-end justify-between gap-4">
-          <div className="w-full md:w-96">
+          <div className="w-full md:w-[32rem]">
             <p
               className="font-mono text-xs uppercase tracking-[0.2em] mb-2"
               style={{ color: theme.secondary }}
             >
               Selected Showcase
             </p>
-            <h2 className="w-full h-12 sm:h-14 font-display text-3xl sm:text-4xl font-bold text-white">
+            <h2 className="w-full h-14 sm:h-16 font-display text-3xl sm:text-4xl font-bold text-white">
               <TechTextEffect
                 text="Featured Projects"
                 fontWeight={700}
                 accentColor={theme.secondary}
+                align="left"
+                className="-translate-x-[5%]"
               />
             </h2>
           </div>
@@ -154,18 +208,20 @@ export function HomePage({
       {/* Browse All Projects Grid + Filters */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-          <div className="w-full md:w-96">
+          <div className="w-full md:w-[32rem]">
             <p
               className="font-mono text-xs uppercase tracking-[0.2em] mb-2"
               style={{ color: theme.secondary }}
             >
               Project Archive
             </p>
-            <h2 className="w-full h-12 sm:h-14 font-display text-3xl sm:text-4xl font-bold text-white">
+            <h2 className="w-full h-14 sm:h-16 font-display text-3xl sm:text-4xl font-bold text-white">
               <TechTextEffect
                 text="Explore by Discipline"
                 fontWeight={700}
                 accentColor={theme.secondary}
+                align="left"
+                className="-translate-x-[5%]"
               />
             </h2>
           </div>
@@ -281,7 +337,7 @@ export function HomePage({
                   Certifications & Honors
                 </h3>
                 <p className="text-xs text-zinc-400 mt-1">
-                  Google UX Design · Google Project Management · 2nd Position Nationwide (2022)
+                  Google UX Design · Google Project Management · Runner-up, All Pakistan National Software Engineering Competition (2022)
                 </p>
               </div>
               <button

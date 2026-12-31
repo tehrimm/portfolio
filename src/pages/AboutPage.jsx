@@ -17,11 +17,7 @@ export function AboutPage({ theme, onOpenResume }) {
             Where clean architecture meets thoughtful design.
           </h1>
           <p className="text-zinc-300 leading-relaxed">
-            I am a Software Engineering student at{' '}
-            <strong>
-              {PROFILE.university}, Islamabad
-            </strong>{' '}
-            ({PROFILE.batch}) driven by a dual passion for building resilient software systems and crafting memorable user interfaces.
+            I&apos;m a software engineer and UI/UX designer based in Islamabad, focused on building reliable software systems and memorable, human-centered interfaces.
           </p>
           <p className="text-zinc-400 leading-relaxed">
             Whether I am optimizing a quantized TensorFlow Lite model for live mobile camera streams, structuring an MVC database application in Java, or fine-tuning dark-mode ergonomics in Figma, I care deeply about clarity, speed, and human craft.

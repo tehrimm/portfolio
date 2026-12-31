@@ -55,7 +55,7 @@ export const EDUCATION = [
     org: 'Air University',
     location: 'Islamabad, Pakistan',
     date: '2022 – 2026',
-    desc: 'Specializing in Software Engineering, Human-Computer Interaction, Database Systems, and Mobile AI. Currently building Hidden Pantry (Flutter + TensorFlow Lite) as the Final Year Project.',
+    desc: 'Focused on Software Engineering, Human-Computer Interaction, Database Systems, and Mobile AI. Developed Hidden Pantry (Flutter + TensorFlow Lite) as my final-year project.',
     tags: ['Software Engineering', 'HCI', 'AI/ML', 'FYP'],
   },
   {
@@ -70,7 +70,7 @@ export const EDUCATION = [
 
 export const ACHIEVEMENTS = [
   {
-    title: '2nd Position Nationwide',
+    title: '2nd Place',
     org: 'All Pakistan National Software Engineering Competition',
     year: '2022',
     desc: 'Secured runner-up nationwide among top university and college software engineering teams.',

@@ -71,7 +71,7 @@ export function ResumeModal({ isOpen, onClose, theme }) {
               Honors
             </h3>
             <p className="text-zinc-300">
-              2nd Position Nationwide (All Pakistan National Software Engineering Competition 2022) · FBISE Highest Achiever in Computer Science (2022)
+              2nd place — All Pakistan National Software Engineering Competition (2022) · FBISE Highest Achiever in Computer Science (2022)
             </p>
           </div>
         </div>
