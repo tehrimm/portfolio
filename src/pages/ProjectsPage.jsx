@@ -33,7 +33,8 @@ export function ProjectsPage({ theme, onNavigate }) {
           Projects & Case Studies
         </h1>
         <p className="text-zinc-400">
-          A curated selection of mobile AI applications, MVC desktop systems, custom game engines, and UI/UX design sprints.
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Project
+          descriptions and case studies will be replaced as work is added.
         </p>
       </div>
 

@@ -14,8 +14,30 @@ export function ContactPage({ copiedEmail, onCopyEmail, theme }) {
   const [contactFeedback, setContactFeedback] = useState('');
 
   const handleSendNote = () => {
-    setContactFeedback('Thank you! Your message has been folded and prepared.');
-    setContactForm({ name: '', email: '', message: '' });
+    const subject = `Portfolio message from ${contactForm.name.trim()}`;
+    const body = [
+      `Name: ${contactForm.name.trim()}`,
+      `Email: ${contactForm.email.trim()}`,
+      '',
+      'Message:',
+      contactForm.message.trim(),
+    ].join('\n');
+    const params = new URLSearchParams({
+      view: 'cm',
+      fs: '1',
+      to: PROFILE.email,
+      su: subject,
+      body,
+    });
+
+    window.open(
+      `https://mail.google.com/mail/?${params.toString()}`,
+      '_blank',
+      'noopener,noreferrer'
+    );
+    setContactFeedback(
+      'Gmail should open in a new tab. Sign in if needed, review the draft, then press Send.'
+    );
   };
 
   return (
@@ -93,15 +115,20 @@ export function ContactPage({ copiedEmail, onCopyEmail, theme }) {
           </div>
 
           {/* Interactive Message Form + Fold Send CTA */}
-          <div className="lg:col-span-7 rounded-3xl border border-white/10 bg-[#0c0c12]/55 backdrop-blur-xl p-7 space-y-5">
+          <form
+            onSubmit={(event) => event.preventDefault()}
+            className="lg:col-span-7 rounded-3xl border border-white/10 bg-[#0c0c12]/55 backdrop-blur-xl p-7 space-y-5"
+          >
             <div className="grid sm:grid-cols-2 gap-4">
               <div>
-                <label className="block font-mono text-[10px] uppercase tracking-wider text-zinc-400 mb-2">
+                <label htmlFor="contact-name" className="block font-mono text-[10px] uppercase tracking-wider text-zinc-400 mb-2">
                   Name
                 </label>
                 <input
+                  id="contact-name"
                   type="text"
                   value={contactForm.name}
+                  required
                   onChange={(e) =>
                     setContactForm({ ...contactForm, name: e.target.value })
                   }
@@ -110,12 +137,14 @@ export function ContactPage({ copiedEmail, onCopyEmail, theme }) {
                 />
               </div>
               <div>
-                <label className="block font-mono text-[10px] uppercase tracking-wider text-zinc-400 mb-2">
+                <label htmlFor="contact-email" className="block font-mono text-[10px] uppercase tracking-wider text-zinc-400 mb-2">
                   Email
                 </label>
                 <input
+                  id="contact-email"
                   type="email"
                   value={contactForm.email}
+                  required
                   onChange={(e) =>
                     setContactForm({ ...contactForm, email: e.target.value })
                   }
@@ -125,12 +154,15 @@ export function ContactPage({ copiedEmail, onCopyEmail, theme }) {
               </div>
             </div>
             <div>
-              <label className="block font-mono text-[10px] uppercase tracking-wider text-zinc-400 mb-2">
+              <label htmlFor="contact-message" className="block font-mono text-[10px] uppercase tracking-wider text-zinc-400 mb-2">
                 Message
               </label>
               <textarea
+                id="contact-message"
                 rows={4}
                 value={contactForm.message}
+                required
+                maxLength={2000}
                 onChange={(e) =>
                   setContactForm({ ...contactForm, message: e.target.value })
                 }
@@ -139,14 +171,18 @@ export function ContactPage({ copiedEmail, onCopyEmail, theme }) {
               />
             </div>
             <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-              <FoldSend label="Fold & Send Note" onSend={handleSendNote} />
+              <FoldSend
+                label="Open Gmail Draft"
+                sentLabel="Gmail draft ready"
+                onSend={handleSendNote}
+              />
               {contactFeedback && (
-                <p className="text-xs font-mono text-emerald-400 animate-fade-in">
+                <p role="status" className="text-xs font-mono text-emerald-400 animate-fade-in">
                   {contactFeedback}
                 </p>
               )}
             </div>
-          </div>
+          </form>
         </div>
       </div>
     </section>

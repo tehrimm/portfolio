@@ -277,6 +277,11 @@ export function ProjectDetailPage({
               Project Resources
             </h2>
             <div className="flex flex-wrap gap-3">
+              {!Object.values(activeProject.resources).some(Boolean) && (
+                <p className="text-sm text-zinc-400">
+                  Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                </p>
+              )}
               {activeProject.resources.live && (
                 <a
                   href={activeProject.resources.live}

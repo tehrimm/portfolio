@@ -6,7 +6,6 @@ import {
   Cpu,
   Terminal,
   Award,
-  Sparkles,
   Check,
   Copy,
 } from 'lucide-react';
@@ -145,11 +144,9 @@ export function HomePage({
               className="flex flex-wrap items-start gap-x-8 gap-y-4 max-w-md mx-auto lg:mx-0 pt-6 border-t border-white/10"
             >
               <div>
-                <p className="font-display text-2xl font-bold text-white">
-                  {featuredProjects.length}+
-                </p>
+                <p className="font-display text-2xl font-bold text-white">0</p>
                 <p className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
-                  Projects
+                  Projects Published
                 </p>
               </div>
               <div>
