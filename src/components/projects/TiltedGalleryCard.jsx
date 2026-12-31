@@ -24,7 +24,7 @@ export function TiltedGalleryCard({ item }) {
   };
 
   return (
-    <article className="tilted-gallery-item">
+    <article className="tilted-gallery-item" role="listitem">
       <button
         type="button"
         className={`tilted-gallery-card${flipped ? ' tilted-gallery-card--flipped' : ''}`}
@@ -70,6 +70,7 @@ export function TiltedGalleryCard({ item }) {
           </span>
         </span>
         <span className="tilted-gallery-card__glare" aria-hidden="true" />
+        <span className="tilted-gallery-card__sheen" aria-hidden="true" />
         <span className="tilted-gallery-card__flip-hint" aria-hidden="true">
           {flipped ? 'Tap to view hi-fi' : 'Tap to view wireframe'}
         </span>

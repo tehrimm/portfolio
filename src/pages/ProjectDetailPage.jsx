@@ -1,7 +1,9 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
+  ChevronLeft,
+  ChevronRight,
   Sparkles,
   ExternalLink,
   Code2,
@@ -20,6 +22,11 @@ export function ProjectDetailPage({
   const [activeSectionId, setActiveSectionId] = useState(
     CASE_STUDY_SECTIONS[0].id
   );
+  const galleryTrackRef = useRef(null);
+  const [galleryScrollState, setGalleryScrollState] = useState({
+    canScrollBack: false,
+    canScrollForward: false,
+  });
 
   const activeProject = useMemo(
     () => PROJECTS.find((p) => p.id === projectId) || PROJECTS[0],
@@ -57,6 +64,41 @@ export function ProjectDetailPage({
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, [projectId, visibleSections]);
+
+  useEffect(() => {
+    const track = galleryTrackRef.current;
+    if (!track) {
+      setGalleryScrollState({ canScrollBack: false, canScrollForward: false });
+      return undefined;
+    }
+
+    const updateScrollState = () => {
+      setGalleryScrollState({
+        canScrollBack: track.scrollLeft > 2,
+        canScrollForward:
+          track.scrollLeft + track.clientWidth < track.scrollWidth - 2,
+      });
+    };
+
+    updateScrollState();
+    track.addEventListener('scroll', updateScrollState, { passive: true });
+    window.addEventListener('resize', updateScrollState);
+    return () => {
+      track.removeEventListener('scroll', updateScrollState);
+      window.removeEventListener('resize', updateScrollState);
+    };
+  }, [activeProject.gallery.length, projectId]);
+
+  const scrollGallery = (direction) => {
+    const track = galleryTrackRef.current;
+    if (!track) return;
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    track.scrollBy({
+      left: direction * track.clientWidth * 0.8,
+      behavior: reduceMotion ? 'auto' : 'smooth',
+    });
+  };
 
   return (
     <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 animate-fade-in">
@@ -134,7 +176,7 @@ export function ProjectDetailPage({
         />
 
         <div className="flex-1 space-y-16 min-w-0">
-          <section id="overview" className="scroll-mt-28">
+          <section id="overview" className="scroll-mt-36">
             <h2 className="font-display text-2xl font-bold text-white mb-3">
               Overview
             </h2>
@@ -143,7 +185,7 @@ export function ProjectDetailPage({
             </p>
           </section>
 
-          <section id="problem" className="scroll-mt-28 grid sm:grid-cols-2 gap-6">
+          <section id="problem" className="scroll-mt-36 grid sm:grid-cols-2 gap-6">
             <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-6">
               <h3 className="font-display text-lg font-bold text-white mb-2">
                 Problem Statement
@@ -170,7 +212,7 @@ export function ProjectDetailPage({
             </div>
           </section>
 
-          <section id="role" className="scroll-mt-28 space-y-5">
+          <section id="role" className="scroll-mt-36 space-y-5">
             <div>
               <h2 className="font-display text-2xl font-bold text-white mb-2">
                 My Role & Responsibilities
@@ -196,7 +238,7 @@ export function ProjectDetailPage({
             </div>
           </section>
 
-          <section id="features" className="scroll-mt-28">
+          <section id="features" className="scroll-mt-36">
             <h2 className="font-display text-2xl font-bold text-white mb-5">
               Main Features
             </h2>
@@ -218,34 +260,73 @@ export function ProjectDetailPage({
           </section>
 
           {activeProject.gallery.length > 0 && (
-            <section id="gallery" className="scroll-mt-28">
+            <section id="gallery" className="scroll-mt-36">
               <h2 className="font-display text-2xl font-bold text-white mb-5">
                 Showcase Gallery
               </h2>
-              <p className="text-sm text-zinc-400 mb-5">
-                Hover to tilt; click or tap a card to switch between the hi-fi screen and its lo-fi wireframe.
-              </p>
-              <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-x-5 gap-y-8">
-                {activeProject.gallery.map((item) => (
-                  item.hifi && item.wireframe ? (
-                    <TiltedGalleryCard key={item.label} item={item} />
-                  ) : (
-                    <div
-                      key={item.label}
-                      className={`rounded-2xl border border-white/10 bg-gradient-to-br ${item.accent} p-5 h-44 flex flex-col justify-end`}
+              <div
+                className="gallery-carousel"
+                role="region"
+                aria-roledescription="carousel"
+                aria-label={`${activeProject.title} showcase gallery`}
+              >
+                <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
+                  <p className="max-w-xl text-sm text-zinc-400">
+                    Hover to tilt; click or tap a card to flip between the hi-fi screen and its lo-fi wireframe.
+                  </p>
+                  <div className="flex gap-2">
+                    <button
+                      type="button"
+                      onClick={() => scrollGallery(-1)}
+                      disabled={!galleryScrollState.canScrollBack}
+                      aria-label="Scroll gallery backward"
+                      aria-controls={`gallery-track-${activeProject.id}`}
+                      className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-zinc-200 transition-colors hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-30"
                     >
-                      <p className="font-display font-semibold text-white">
-                        {item.label}
-                      </p>
-                      <p className="text-xs text-white/75">{item.desc}</p>
-                    </div>
-                  )
-                ))}
+                      <ChevronLeft className="h-4 w-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => scrollGallery(1)}
+                      disabled={!galleryScrollState.canScrollForward}
+                      aria-label="Scroll gallery forward"
+                      aria-controls={`gallery-track-${activeProject.id}`}
+                      className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-zinc-200 transition-colors hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-30"
+                    >
+                      <ChevronRight className="h-4 w-4" />
+                    </button>
+                  </div>
+                </div>
+                <div
+                  id={`gallery-track-${activeProject.id}`}
+                  ref={galleryTrackRef}
+                  className="gallery-carousel__track flex gap-5 overflow-x-auto pb-5"
+                  role="list"
+                  tabIndex={0}
+                  aria-label="Project screens"
+                >
+                  {activeProject.gallery.map((item) => (
+                    item.hifi && item.wireframe ? (
+                      <TiltedGalleryCard key={item.label} item={item} />
+                    ) : (
+                      <article
+                        key={item.label}
+                        className={`gallery-carousel__slide rounded-2xl border border-white/10 bg-gradient-to-br ${item.accent} flex h-44 flex-col justify-end p-5`}
+                        role="listitem"
+                      >
+                        <p className="font-display font-semibold text-white">
+                          {item.label}
+                        </p>
+                        <p className="text-xs text-white/75">{item.desc}</p>
+                      </article>
+                    )
+                  ))}
+                </div>
               </div>
             </section>
           )}
 
-          <section id="process" className="scroll-mt-28">
+          <section id="process" className="scroll-mt-36">
             <h2 className="font-display text-2xl font-bold text-white mb-2">
               Development Process
             </h2>
@@ -255,7 +336,7 @@ export function ProjectDetailPage({
             <ProcessStepper steps={activeProject.process} theme={theme} />
           </section>
 
-          <section id="challenges" className="scroll-mt-28">
+          <section id="challenges" className="scroll-mt-36">
             <h2 className="font-display text-2xl font-bold text-white mb-5">
               Challenges & Solutions
             </h2>
@@ -282,7 +363,7 @@ export function ProjectDetailPage({
             </div>
           </section>
 
-          <section id="lessons" className="scroll-mt-28">
+          <section id="lessons" className="scroll-mt-36">
             <h2 className="font-display text-2xl font-bold text-white mb-4">
               Lessons Learned
             </h2>
@@ -302,7 +383,7 @@ export function ProjectDetailPage({
             </ul>
           </section>
 
-          <section id="resources" className="scroll-mt-28">
+          <section id="resources" className="scroll-mt-36">
             <h2 className="font-display text-2xl font-bold text-white mb-4">
               Project Resources
             </h2>

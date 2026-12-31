@@ -95,6 +95,7 @@ export function GradientWaveBackground({ theme }) {
           {outerFolds.map((fold) => (
             <path
               key={`outer-${fold}`}
+              className={fold === 4 ? 'ridge-lightning' : undefined}
               d="M-190 -110C165 -90 380 -5 570 111C713 198 777 339 872 361C940 377 926 314 869 249C740 102 580 -7 355 -150"
               transform={`translate(0 ${fold * 19 - 72})`}
               fill="none"

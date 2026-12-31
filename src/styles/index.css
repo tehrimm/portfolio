@@ -107,6 +107,24 @@
   min-width: 0;
 }
 
+.gallery-carousel__track {
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: 1px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.gallery-carousel__track::-webkit-scrollbar {
+  display: none;
+}
+
+.tilted-gallery-item,
+.gallery-carousel__slide {
+  flex: 0 0 min(78vw, 285px);
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
 .tilted-gallery-card {
   --card-tilt-x: 0deg;
   --card-tilt-y: 0deg;
@@ -153,7 +171,7 @@
   display: block;
   border-radius: inherit;
   transform-style: preserve-3d;
-  transition: transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition: transform 760ms cubic-bezier(0.2, 0.72, 0.18, 1);
 }
 
 .tilted-gallery-card--flipped .tilted-gallery-card__surface {
@@ -214,14 +232,42 @@
     rgba(255, 255, 255, 0.08) 18%,
     transparent 42%
   );
-  opacity: 0;
+  opacity: 0.12;
   pointer-events: none;
-  transition: opacity 180ms ease;
+  transition: opacity 240ms ease;
 }
 
 .tilted-gallery-card:hover .tilted-gallery-card__glare,
 .tilted-gallery-card:focus-visible .tilted-gallery-card__glare {
-  opacity: 0.48;
+  opacity: 0.52;
+}
+
+.tilted-gallery-card__sheen {
+  position: absolute;
+  z-index: 2;
+  inset: -35% -70%;
+  background: linear-gradient(
+    112deg,
+    transparent 43%,
+    rgba(255, 255, 255, 0.12) 48%,
+    rgba(255, 255, 255, 0.42) 51%,
+    rgba(255, 255, 255, 0.08) 54%,
+    transparent 60%
+  );
+  mix-blend-mode: screen;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-45%) rotate(9deg);
+  transition:
+    opacity 220ms ease,
+    transform 780ms cubic-bezier(0.2, 0.72, 0.18, 1);
+}
+
+.tilted-gallery-card:hover .tilted-gallery-card__sheen,
+.tilted-gallery-card:focus-visible .tilted-gallery-card__sheen,
+.tilted-gallery-card--flipped .tilted-gallery-card__sheen {
+  opacity: 0.85;
+  transform: translateX(45%) rotate(9deg);
 }
 
 .tilted-gallery-card__flip-hint {
@@ -300,7 +346,8 @@ a.border-glow:focus-visible::before,
   .project-card-art__image,
   .tilted-gallery-card,
   .tilted-gallery-card__surface,
-  .tilted-gallery-card__glare {
+  .tilted-gallery-card__glare,
+  .tilted-gallery-card__sheen {
     transition: none;
   }
 
@@ -470,6 +517,11 @@ a.border-glow:focus-visible::before,
   animation: foldShimmer 13s ease-in-out infinite alternate;
 }
 
+.ridge-lightning {
+  animation: ridgeLightning 5s linear infinite;
+  filter: drop-shadow(0 0 2px var(--atmosphere-glint));
+}
+
 .fold-cursor-light {
   transform: translate(
     calc(var(--pointer-x, 0px) * 0.18),
@@ -534,6 +586,33 @@ a.border-glow:focus-visible::before,
   }
 }
 
+@keyframes ridgeLightning {
+  0%, 87%, 100% {
+    opacity: 0.24;
+    filter: drop-shadow(0 0 1px var(--atmosphere-glint));
+  }
+  88% {
+    opacity: 0.95;
+    filter: drop-shadow(0 0 12px var(--atmosphere-glint));
+  }
+  89% {
+    opacity: 0.3;
+    filter: drop-shadow(0 0 2px var(--atmosphere-glint));
+  }
+  90% {
+    opacity: 0.86;
+    filter: drop-shadow(0 0 9px var(--atmosphere-glint));
+  }
+  91%, 94% {
+    opacity: 0.22;
+    filter: drop-shadow(0 0 1px var(--atmosphere-glint));
+  }
+  92% {
+    opacity: 0.72;
+    filter: drop-shadow(0 0 7px var(--atmosphere-glint));
+  }
+}
+
 @media (max-width: 640px) {
   .atmosphere-ridges {
     opacity: 0.7;
@@ -541,7 +620,13 @@ a.border-glow:focus-visible::before,
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ridge-layer {
+  .ridge-layer,
+  .ridge-lightning {
     animation: none !important;
+  }
+
+  .ridge-lightning {
+    opacity: 0.34;
+    filter: none;
   }
 }
