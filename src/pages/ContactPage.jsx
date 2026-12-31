@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Sparkles, Check, Copy, Github, Linkedin } from 'lucide-react';
+import { Check, Copy, Github, Linkedin } from 'lucide-react';
 import { RedStringOfFate } from '../components/ui/RedStringOfFate';
 import { FoldSend } from '../components/ui/FoldSend';
 import { PROFILE } from '../data/profile';
@@ -19,12 +19,9 @@ export function ContactPage({ copiedEmail, onCopyEmail }) {
 
   return (
     <section className="relative py-16 sm:py-24 overflow-hidden animate-fade-in">
-      <RedStringOfFate />
+      <RedStringOfFate variant="contact" />
       <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-12">
-          <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-[#ff2a4b] mb-3">
-            <Sparkles className="w-3.5 h-3.5" /> Red String of Fate
-          </span>
           <h1 className="font-display text-4xl sm:text-5xl font-bold text-white mb-4">
             Get in Touch
           </h1>
@@ -35,7 +32,7 @@ export function ContactPage({ copiedEmail, onCopyEmail }) {
 
         <div className="grid lg:grid-cols-12 gap-8 items-start">
           {/* Contact Info Card */}
-          <div className="lg:col-span-5 rounded-3xl border border-[#ff2a4b]/25 bg-[#0c0c12]/85 backdrop-blur-xl p-7 space-y-6">
+          <div className="lg:col-span-5 rounded-3xl border border-[#ff2a4b]/25 bg-[#0c0c12] p-7 space-y-6">
             <div>
               <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 mb-1">
                 Email
@@ -95,7 +92,7 @@ export function ContactPage({ copiedEmail, onCopyEmail }) {
           </div>
 
           {/* Interactive Message Form + Fold Send CTA */}
-          <div className="lg:col-span-7 rounded-3xl border border-white/10 bg-[#0c0c12]/85 backdrop-blur-xl p-7 space-y-5">
+          <div className="lg:col-span-7 rounded-3xl border border-white/10 bg-[#0c0c12] p-7 space-y-5">
             <div className="grid sm:grid-cols-2 gap-4">
               <div>
                 <label className="block font-mono text-[10px] uppercase tracking-wider text-zinc-400 mb-2">
