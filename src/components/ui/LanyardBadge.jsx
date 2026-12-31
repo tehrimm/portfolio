@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { MapPin, QrCode } from 'lucide-react';
 import { PROFILE } from '../../data/profile';
+import faceImage from '../../../face.jpeg';
 
 export function LanyardBadge({ theme }) {
   const cardRef = useRef(null);
@@ -76,19 +77,17 @@ export function LanyardBadge({ theme }) {
               </span>
             </div>
 
-            {/* Stylized Avatar / Monogram */}
             <div
-              className="relative h-40 rounded-xl mb-4 flex items-center justify-center overflow-hidden border border-white/10"
+              className="relative h-40 rounded-xl mb-4 overflow-hidden border border-white/10"
               style={{
                 background: `radial-gradient(circle at 30% 25%, ${theme.primary}55, transparent 60%), radial-gradient(circle at 80% 80%, ${theme.accent}40, transparent 55%), #14141d`,
               }}
             >
-              <div className="w-24 h-24 rounded-full border border-white/20 bg-white/5 backdrop-blur-md flex items-center justify-center shadow-2xl">
-                <span className="font-display text-4xl font-bold tracking-tight text-white">
-                  {PROFILE.monogram}
-                  <span style={{ color: theme.secondary }}>.</span>
-                </span>
-              </div>
+              <img
+                src={faceImage}
+                alt={`${PROFILE.name} portrait`}
+                className="absolute inset-0 h-full w-full object-cover object-[center_40%]"
+              />
               {/* Holographic sheen */}
               <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-transparent -translate-x-full hover:translate-x-full transition-transform duration-1000" />
             </div>
