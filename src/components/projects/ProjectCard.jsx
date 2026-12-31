@@ -7,10 +7,15 @@ export function ProjectCard({ project, onSelect, theme }) {
     <button
       onClick={() => onSelect(project.id)}
       data-cursor="expand"
-      className="group text-left rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-md p-4 transition-all duration-300 hover:-translate-y-1.5 hover:border-white/25 hover:bg-white/[0.06] flex flex-col h-full"
+      className="project-card group text-left rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-md p-4 transition-all duration-300 hover:-translate-y-1.5 hover:border-white/25 hover:bg-white/[0.06] flex flex-col h-full"
     >
       <div
-        className={`h-44 rounded-xl mb-4 bg-gradient-to-br ${project.heroGradient} border border-white/10 p-4 flex flex-col justify-between relative overflow-hidden`}
+        className="project-card-art relative mb-4 flex h-44 flex-col justify-between overflow-hidden rounded-xl border border-white/10 p-4"
+        style={{
+          '--project-primary': theme.primary,
+          '--project-secondary': theme.secondary,
+          '--project-accent': theme.accent,
+        }}
       >
         <div className="flex items-center justify-between">
           <span className="px-2.5 py-1 rounded-full text-[10px] font-mono uppercase tracking-wider bg-black/40 backdrop-blur-md text-white border border-white/10">

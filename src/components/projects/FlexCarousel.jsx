@@ -17,10 +17,15 @@ export function FlexCarousel({ projects, onSelectProject, theme }) {
               key={`${project.id}-${idx}`}
               onClick={() => onSelectProject(project.id)}
               data-cursor="expand"
-              className="w-[300px] sm:w-[360px] text-left rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-md p-4 transition-all duration-300 hover:-translate-y-2 hover:border-white/25 hover:bg-white/[0.06] flex-shrink-0"
+              className="project-card w-[300px] sm:w-[360px] text-left rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-md p-4 transition-all duration-300 hover:-translate-y-2 hover:border-white/25 hover:bg-white/[0.06] flex-shrink-0"
             >
               <div
-                className={`h-44 rounded-xl mb-4 bg-gradient-to-br ${project.heroGradient} border border-white/10 p-5 flex flex-col justify-between relative overflow-hidden`}
+                className="project-card-art relative mb-4 flex h-44 flex-col justify-between overflow-hidden rounded-xl border border-white/10 p-5"
+                style={{
+                  '--project-primary': theme.primary,
+                  '--project-secondary': theme.secondary,
+                  '--project-accent': theme.accent,
+                }}
               >
                 <div className="flex items-center justify-between">
                   <span className="px-2.5 py-1 rounded-full text-[10px] font-mono uppercase tracking-wider bg-black/40 backdrop-blur-md text-white/90 border border-white/10">

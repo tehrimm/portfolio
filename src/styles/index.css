@@ -27,6 +27,67 @@
   font-family: 'JetBrains Mono', monospace;
 }
 
+.project-card-art {
+  background:
+    radial-gradient(
+      ellipse 105% 140% at 10% 12%,
+      color-mix(in srgb, var(--project-primary) 48%, transparent) 0%,
+      transparent 62%
+    ),
+    radial-gradient(
+      ellipse 80% 130% at 100% 0%,
+      color-mix(in srgb, var(--project-secondary) 38%, transparent) 0%,
+      transparent 65%
+    ),
+    radial-gradient(
+      ellipse 90% 100% at 55% 110%,
+      color-mix(in srgb, var(--project-accent) 32%, transparent) 0%,
+      transparent 62%
+    ),
+    linear-gradient(140deg, #191720, #101016);
+  background-size: 130% 130%;
+  filter: grayscale(0.38) saturate(0.76);
+  transition:
+    background-position 700ms ease,
+    filter 500ms ease;
+}
+
+.project-card-art::after {
+  position: absolute;
+  z-index: 0;
+  inset: -20%;
+  background: repeating-radial-gradient(
+    ellipse 45% 70% at 44% 42%,
+    transparent 0 18px,
+    color-mix(in srgb, var(--project-secondary) 30%, transparent) 19px 20px,
+    transparent 22px 40px
+  );
+  content: '';
+  opacity: 0.13;
+  pointer-events: none;
+  transform: rotate(-14deg) scale(1.45);
+  transition:
+    opacity 500ms ease,
+    transform 700ms ease;
+}
+
+.project-card-art > * {
+  position: relative;
+  z-index: 1;
+}
+
+.project-card:hover .project-card-art,
+.project-card:focus-visible .project-card-art {
+  background-position: 20% 75%, 80% 25%, 25% 80%, 0 0;
+  filter: grayscale(0) saturate(1.08);
+}
+
+.project-card:hover .project-card-art::after,
+.project-card:focus-visible .project-card-art::after {
+  opacity: 0.34;
+  transform: rotate(-6deg) scale(1.55);
+}
+
 button,
 a.border-glow,
 [data-border-glow] {
@@ -75,6 +136,11 @@ a.border-glow:focus-visible::before,
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .project-card-art,
+  .project-card-art::after {
+    transition: none;
+  }
+
   button::before,
   a.border-glow::before,
   [data-border-glow]::before {
