@@ -11,6 +11,7 @@ import {
   Copy,
 } from 'lucide-react';
 import { LanyardBadge } from '../components/ui/LanyardBadge';
+import TechTextEffect from '../components/ui/TechTextEffect';
 import { FlexCarousel } from '../components/projects/FlexCarousel';
 import { ProjectCard } from '../components/projects/ProjectCard';
 import { RedStringOfFate } from '../components/ui/RedStringOfFate';
@@ -91,7 +92,7 @@ export function HomePage({
 
             {/* Quick metrics row */}
             <div className="grid grid-cols-3 gap-4 max-w-md mx-auto lg:mx-0 pt-6 border-t border-white/10">
-              <div>
+              <div className="w-full md:w-96">
                 <p className="font-display text-2xl font-bold text-white">
                   {PROJECTS.length}+
                 </p>
@@ -124,15 +125,19 @@ export function HomePage({
       {/* Featured Projects Flex Carousel */}
       <section className="py-14 border-t border-white/[0.06]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-6 flex flex-wrap items-end justify-between gap-4">
-          <div>
+          <div className="w-full md:w-96">
             <p
               className="font-mono text-xs uppercase tracking-[0.2em] mb-2"
               style={{ color: theme.secondary }}
             >
               Selected Showcase
             </p>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-white">
-              Featured Projects
+            <h2 className="w-full h-12 sm:h-14 font-display text-3xl sm:text-4xl font-bold text-white">
+              <TechTextEffect
+                text="Featured Projects"
+                fontWeight={700}
+                accentColor={theme.secondary}
+              />
             </h2>
           </div>
           <p className="text-xs font-mono text-zinc-500">
@@ -149,15 +154,19 @@ export function HomePage({
       {/* Browse All Projects Grid + Filters */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-          <div>
+          <div className="w-full md:w-96">
             <p
               className="font-mono text-xs uppercase tracking-[0.2em] mb-2"
               style={{ color: theme.secondary }}
             >
               Project Archive
             </p>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-white">
-              Explore by Discipline
+            <h2 className="w-full h-12 sm:h-14 font-display text-3xl sm:text-4xl font-bold text-white">
+              <TechTextEffect
+                text="Explore by Discipline"
+                fontWeight={700}
+                accentColor={theme.secondary}
+              />
             </h2>
           </div>
           <div className="flex flex-wrap gap-2">
