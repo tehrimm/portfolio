@@ -84,10 +84,34 @@ export const ACHIEVEMENTS = [
   },
 ];
 
-export const CERTIFICATIONS = [
-  { name: 'Google UX Design Professional Certificate', issuer: 'Google / Coursera', year: '2024' },
-  { name: 'Google Project Management Certificate', issuer: 'Google / Coursera', year: '2024' },
+const CERTIFICATE_FILES = [
+  { file: 'Use SharePoint & Power Virtual Agent to Create Smart Chatbot.pdf', category: 'Productivity & Automation' },
+  { file: 'Start the UX Design Process_Empathize, Define, and Ideate.pdf', category: 'UX Design' },
+  { file: 'Project Planning_Putting It All Together.pdf', category: 'Project Management' },
+  { file: 'Project Initiation_Starting a Successful Project.pdf', category: 'Project Management' },
+  { file: 'Project Execution_ Running the Project.pdf', category: 'Project Management' },
+  { file: 'Getting started with Microsoft Office 365.pdf', category: 'Microsoft 365' },
+  { file: 'Foundations of User Experience (UX) Design.pdf', category: 'UX Design' },
+  { file: 'Foundations of Project Management.pdf', category: 'Project Management' },
+  { file: 'Design Fundamentals with AI.pdf', category: 'Design & AI' },
+  { file: 'Design a User Experience for Social Good & Prepare for Jobs.pdf', category: 'UX Design' },
+  { file: 'Create High-Fidelity Designs and Prototypes in Figma.pdf', category: 'UX Design' },
+  { file: 'Conduct UX Research and Test Early Concepts.pdf', category: 'UX Design' },
+  { file: 'Capstone_Applying Project Management in the Real World.pdf', category: 'Project Management' },
+  { file: 'Build Wireframes and Low-Fidelity Prototypes.pdf', category: 'UX Design' },
+  { file: 'Build Dynamic User Interfaces (UI) for Websites.pdf', category: 'Web Design' },
+  { file: 'Agile Project Management.pdf', category: 'Project Management' },
 ];
+
+export const CERTIFICATIONS = CERTIFICATE_FILES.map(({ file, category }) => ({
+  file,
+  category,
+  name: file
+    .replace(/\.pdf$/i, '')
+    .replace(/_/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim(),
+}));
 
 export const SKILLS = {
   Languages: ['Dart', 'Python', 'Java', 'C++', 'JavaScript', 'SQL', 'Bash', 'PowerShell'],
