@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { MapPin } from 'lucide-react';
-import { animate, motion, useMotionValue, useReducedMotion } from 'framer-motion';
+import { animate, motion, useMotionValue } from 'framer-motion';
 import { QRCodeSVG } from 'qrcode.react';
 import { PROFILE } from '../../data/profile';
 import faceImage from '../../../face.jpeg';
@@ -12,28 +12,22 @@ export function LanyardBadge({ theme }) {
   const x = useMotionValue(0);
   const y = useMotionValue(0);
   const rotation = useMotionValue(0);
-  const prefersReducedMotion = useReducedMotion();
   const [dragOffset, setDragOffset] = useState({ x: 0, y: 0 });
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
   const strapPath = `M 142.5 6 C ${142.5 + dragOffset.x * 0.08} 44, ${142.5 + dragOffset.x * 0.72} ${70 + dragOffset.y * 0.55}, ${142.5 + dragOffset.x} ${120 + dragOffset.y}`;
 
   const startIdleSwing = useCallback(() => {
     swingControls.current.forEach((control) => control.stop());
-    if (prefersReducedMotion) {
-      rotation.set(0);
-      return;
-    }
-
     const startRotation = rotation.get();
     swingControls.current = [
-      animate(rotation, [startRotation, 2.5, -2.5, startRotation], {
-        duration: 4.2,
+      animate(rotation, [startRotation, 5, -5, startRotation], {
+        duration: 3.6,
         ease: 'easeInOut',
         times: [0, 0.25, 0.75, 1],
         repeat: Infinity,
       }),
     ];
-  }, [prefersReducedMotion, rotation]);
+  }, [rotation]);
 
   useEffect(() => {
     startIdleSwing();
@@ -91,21 +85,21 @@ export function LanyardBadge({ theme }) {
     animate(x, 0, {
       type: 'spring',
       stiffness: 120,
-      damping: 14,
+      damping: 10,
       onUpdate: syncStrap,
       onComplete: resumeSwing,
     });
     animate(y, 0, {
       type: 'spring',
       stiffness: 120,
-      damping: 14,
+      damping: 10,
       onUpdate: syncStrap,
       onComplete: resumeSwing,
     });
     animate(rotation, 0, {
       type: 'spring',
       stiffness: 120,
-      damping: 14,
+      damping: 10,
       onComplete: resumeSwing,
     });
   };
