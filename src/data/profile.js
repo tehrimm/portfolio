@@ -106,6 +106,11 @@ const CERTIFICATE_FILES = [
 export const CERTIFICATIONS = CERTIFICATE_FILES.map(({ file, category }) => ({
   file,
   category,
+  preview: `/certificates/previews/${file
+    .replace(/\.pdf$/i, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')}.jpg`,
   name: file
     .replace(/\.pdf$/i, '')
     .replace(/_/g, ' ')

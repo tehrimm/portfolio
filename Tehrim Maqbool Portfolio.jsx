@@ -463,7 +463,7 @@ const ACHIEVEMENTS = [
     title: '2nd Position Nationwide',
     org: 'All Pakistan National Software Engineering Competition',
     year: '2022',
-    desc: 'Secured runner-up nationwide among top university and college software engineering teams.',
+    desc: 'Secured runner-up nationwide among top college software engineering teams.',
   },
   {
     title: 'Highest Achiever in Computer Science',

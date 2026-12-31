@@ -1,5 +1,6 @@
 import { Briefcase, Calendar, GraduationCap, Award } from 'lucide-react';
-import { EXPERIENCE, EDUCATION, ACHIEVEMENTS } from '../data/profile';
+import { CertificateCardSwap } from '../components/ui/CertificateCardSwap';
+import { EXPERIENCE, EDUCATION, ACHIEVEMENTS, CERTIFICATIONS } from '../data/profile';
 
 export function ExperiencePage({ theme }) {
   return (
@@ -141,6 +142,8 @@ export function ExperiencePage({ theme }) {
           ))}
         </div>
       </div>
+
+      <CertificateCardSwap certificates={CERTIFICATIONS} theme={theme} />
     </section>
   );
 }
