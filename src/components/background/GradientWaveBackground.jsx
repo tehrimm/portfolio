@@ -2,6 +2,8 @@ import { useEffect, useRef } from 'react';
 
 export function GradientWaveBackground({ theme }) {
   const backgroundRef = useRef(null);
+  const outerFolds = Array.from({ length: 10 }, (_, index) => index);
+  const innerFolds = Array.from({ length: 7 }, (_, index) => index);
 
   useEffect(() => {
     const background = backgroundRef.current;
@@ -59,138 +61,97 @@ export function GradientWaveBackground({ theme }) {
       <svg
         className="atmosphere-ridges"
         viewBox="0 0 1440 900"
-        preserveAspectRatio="none"
+        preserveAspectRatio="xMidYMin slice"
         focusable="false"
       >
         <defs>
-          <linearGradient id="wall-spectrum" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="var(--atmosphere-one)" stopOpacity="0.08" />
-            <stop offset="35%" stopColor="var(--atmosphere-glint)" stopOpacity="0.14" />
-            <stop offset="70%" stopColor="var(--atmosphere-three)" stopOpacity="0.11" />
-            <stop offset="100%" stopColor="var(--atmosphere-two)" stopOpacity="0.07" />
+          <linearGradient id="fold-spectrum" x1="0%" y1="0%" x2="100%" y2="25%">
+            <stop offset="0%" stopColor="var(--atmosphere-one)" stopOpacity="0.12" />
+            <stop offset="40%" stopColor="var(--atmosphere-glint)" stopOpacity="0.82" />
+            <stop offset="62%" stopColor="var(--atmosphere-two)" stopOpacity="0.95" />
+            <stop offset="78%" stopColor="var(--atmosphere-three)" stopOpacity="0.74" />
+            <stop offset="100%" stopColor="var(--atmosphere-accent)" stopOpacity="0.18" />
           </linearGradient>
-          <linearGradient id="ridge-spectrum" x1="0%" y1="20%" x2="100%" y2="80%">
-            <stop offset="0%" stopColor="var(--atmosphere-one)" />
-            <stop offset="24%" stopColor="var(--atmosphere-glint)" />
-            <stop offset="53%" stopColor="var(--atmosphere-two)" />
-            <stop offset="78%" stopColor="var(--atmosphere-three)" />
-            <stop offset="100%" stopColor="var(--atmosphere-accent)" />
+          <linearGradient id="fold-fade" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stopColor="#08070c" stopOpacity="0" />
+            <stop offset="48%" stopColor="#08070c" stopOpacity="0.1" />
+            <stop offset="100%" stopColor="#08070c" stopOpacity="1" />
           </linearGradient>
-          <linearGradient id="ridge-shadow" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="#03030a" stopOpacity="0.08" />
-            <stop offset="48%" stopColor="#020208" stopOpacity="0.38" />
-            <stop offset="100%" stopColor="#07070b" stopOpacity="0.02" />
-          </linearGradient>
-          <filter id="ridge-halo" x="-20%" y="-100%" width="140%" height="300%">
-            <feGaussianBlur stdDeviation="11" />
+          <radialGradient id="fold-haze" cx="54%" cy="28%" r="52%">
+            <stop offset="0%" stopColor="var(--atmosphere-glint)" stopOpacity="0.24" />
+            <stop offset="45%" stopColor="var(--atmosphere-one)" stopOpacity="0.12" />
+            <stop offset="100%" stopColor="#08070c" stopOpacity="0" />
+          </radialGradient>
+          <filter id="fold-glow" x="-30%" y="-100%" width="160%" height="300%">
+            <feGaussianBlur stdDeviation="13" />
           </filter>
-          <filter id="ridge-softness" x="-10%" y="-20%" width="120%" height="140%">
-            <feGaussianBlur stdDeviation="24" />
+          <filter id="fold-soft-glow" x="-30%" y="-100%" width="160%" height="300%">
+            <feGaussianBlur stdDeviation="30" />
           </filter>
         </defs>
 
-        <rect width="1440" height="900" fill="url(#wall-spectrum)" />
-
-        <g className="ridge-layer ridge-layer--one">
+        <rect width="1440" height="900" fill="url(#fold-haze)" />
+        <g className="ridge-layer ridge-layer--outer">
+          {outerFolds.map((fold) => (
+            <path
+              key={`outer-${fold}`}
+              d="M-190 -110C165 -90 380 -5 570 111C713 198 777 339 872 361C940 377 926 314 869 249C740 102 580 -7 355 -150"
+              transform={`translate(0 ${fold * 19 - 72})`}
+              fill="none"
+              stroke="url(#fold-spectrum)"
+              strokeWidth="2.6"
+              opacity={0.24 + (fold % 3) * 0.035}
+            />
+          ))}
           <path
-            d="M-110 255C61 183 126 86 274 111C400 132 443 264 587 245C725 226 742 93 883 76C1039 57 1085 227 1229 246C1361 263 1437 172 1550 150L1550 292C1407 318 1352 364 1215 337C1061 306 1016 164 884 174C758 183 728 312 583 330C418 351 372 207 255 213C123 219 71 328-110 389Z"
-            fill="url(#ridge-shadow)"
-            filter="url(#ridge-softness)"
-          />
-          <path
-            d="M-110 255C61 183 126 86 274 111C400 132 443 264 587 245C725 226 742 93 883 76C1039 57 1085 227 1229 246C1361 263 1437 172 1550 150"
+            d="M-190 -110C165 -90 380 -5 570 111C713 198 777 339 872 361C940 377 926 314 869 249C740 102 580 -7 355 -150"
             fill="none"
-            stroke="url(#ridge-spectrum)"
-            strokeWidth="28"
-            strokeLinecap="round"
-            opacity="0.22"
-            filter="url(#ridge-halo)"
-          />
-          <path
-            d="M-110 255C61 183 126 86 274 111C400 132 443 264 587 245C725 226 742 93 883 76C1039 57 1085 227 1229 246C1361 263 1437 172 1550 150"
-            fill="none"
-            stroke="url(#ridge-spectrum)"
-            strokeWidth="2"
-            strokeLinecap="round"
-            opacity="0.72"
+            stroke="url(#fold-spectrum)"
+            strokeWidth="42"
+            opacity="0.34"
+            filter="url(#fold-soft-glow)"
           />
         </g>
-
-        <g className="ridge-layer ridge-layer--two">
+        <g className="ridge-layer ridge-layer--inner">
+          {innerFolds.map((fold) => (
+            <path
+              key={`inner-${fold}`}
+              d="M390 -170C638 -100 792 1 929 133C1038 238 1116 319 1191 319C1255 319 1249 275 1200 237C1092 153 1010 43 899 -132"
+              transform={`translate(0 ${fold * 18 - 45})`}
+              fill="none"
+              stroke="url(#fold-spectrum)"
+              strokeWidth="2.4"
+              opacity={0.22 + (fold % 2) * 0.05}
+            />
+          ))}
           <path
-            d="M-120 525C56 460 153 353 294 380C434 407 456 545 600 539C751 532 799 386 929 392C1065 398 1101 539 1247 562C1370 581 1467 498 1554 478"
+            d="M390 -170C638 -100 792 1 929 133C1038 238 1116 319 1191 319C1255 319 1249 275 1200 237C1092 153 1010 43 899 -132"
             fill="none"
-            stroke="url(#ridge-spectrum)"
-            strokeWidth="38"
-            strokeLinecap="round"
-            opacity="0.14"
-            filter="url(#ridge-halo)"
-          />
-          <path
-            d="M-120 525C56 460 153 353 294 380C434 407 456 545 600 539C751 532 799 386 929 392C1065 398 1101 539 1247 562C1370 581 1467 498 1554 478"
-            fill="none"
-            stroke="url(#ridge-shadow)"
-            strokeWidth="16"
-            strokeLinecap="round"
-            opacity="0.62"
-          />
-          <path
-            d="M-120 525C56 460 153 353 294 380C434 407 456 545 600 539C751 532 799 386 929 392C1065 398 1101 539 1247 562C1370 581 1467 498 1554 478"
-            fill="none"
-            stroke="url(#ridge-spectrum)"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            opacity="0.6"
+            stroke="url(#fold-spectrum)"
+            strokeWidth="34"
+            opacity="0.29"
+            filter="url(#fold-glow)"
           />
         </g>
-
-        <g className="ridge-layer ridge-layer--three">
-          <path
-            d="M-100 756C65 665 159 699 292 751C417 800 525 745 648 651C785 545 894 577 1007 673C1113 762 1235 790 1360 715C1439 667 1498 649 1550 665"
-            fill="none"
-            stroke="url(#ridge-spectrum)"
-            strokeWidth="32"
-            strokeLinecap="round"
-            opacity="0.19"
-            filter="url(#ridge-halo)"
-          />
-          <path
-            d="M-100 756C65 665 159 699 292 751C417 800 525 745 648 651C785 545 894 577 1007 673C1113 762 1235 790 1360 715C1439 667 1498 649 1550 665"
-            fill="none"
-            stroke="url(#ridge-shadow)"
-            strokeWidth="21"
-            strokeLinecap="round"
-            opacity="0.58"
-          />
-          <path
-            d="M-100 756C65 665 159 699 292 751C417 800 525 745 648 651C785 545 894 577 1007 673C1113 762 1235 790 1360 715C1439 667 1498 649 1550 665"
-            fill="none"
-            stroke="url(#ridge-spectrum)"
-            strokeWidth="2"
-            strokeLinecap="round"
-            opacity="0.7"
-          />
-        </g>
-
-        <g className="ridge-layer ridge-layer--four">
-          <path
-            d="M-105 92C75 125 165 228 312 230C465 232 531 106 673 105C810 104 873 223 1012 235C1162 248 1285 144 1550 240"
-            fill="none"
-            stroke="url(#ridge-spectrum)"
-            strokeWidth="15"
-            strokeLinecap="round"
-            opacity="0.14"
-            filter="url(#ridge-halo)"
-          />
-          <path
-            d="M-105 92C75 125 165 228 312 230C465 232 531 106 673 105C810 104 873 223 1012 235C1162 248 1285 144 1550 240"
-            fill="none"
-            stroke="url(#ridge-spectrum)"
-            strokeWidth="1"
-            strokeLinecap="round"
-            opacity="0.52"
-          />
-        </g>
+        <path
+          d="M-190 -110C165 -90 380 -5 570 111C713 198 777 339 872 361C940 377 926 314 869 249C740 102 580 -7 355 -150"
+          fill="none"
+          stroke="url(#fold-spectrum)"
+          strokeWidth="2.4"
+          strokeLinecap="round"
+          opacity="0.96"
+          className="ridge-highlight"
+        />
+        <rect width="1440" height="900" fill="url(#fold-fade)" />
+        <ellipse
+          className="fold-cursor-light"
+          cx="720"
+          cy="240"
+          rx="390"
+          ry="160"
+          fill="var(--atmosphere-glint)"
+          opacity="0.08"
+        />
       </svg>
 
       <div className="atmosphere-cursor-glow" />

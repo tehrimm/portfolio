@@ -165,7 +165,7 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  opacity: 0.86;
+  opacity: 0.92;
 }
 
 .ridge-layer {
@@ -174,20 +174,24 @@
   will-change: transform;
 }
 
-.ridge-layer--one {
-  animation: ridgeDriftOne 39s ease-in-out -8s infinite;
+.ridge-layer--outer {
+  animation: foldDriftOuter 54s ease-in-out infinite;
 }
 
-.ridge-layer--two {
-  animation: ridgeDriftTwo 46s ease-in-out -21s infinite;
+.ridge-layer--inner {
+  animation: foldDriftInner 67s ease-in-out -18s infinite;
 }
 
-.ridge-layer--three {
-  animation: ridgeDriftThree 43s ease-in-out -16s infinite;
+.ridge-highlight {
+  animation: foldShimmer 13s ease-in-out infinite alternate;
 }
 
-.ridge-layer--four {
-  animation: ridgeDriftFour 52s ease-in-out -29s infinite;
+.fold-cursor-light {
+  transform: translate(
+    calc(var(--pointer-x, 0px) * 0.18),
+    calc(var(--pointer-y, 0px) * 0.12)
+  );
+  filter: blur(55px);
 }
 
 .atmosphere-cursor-glow {
@@ -219,39 +223,30 @@
     linear-gradient(to bottom, rgba(7, 7, 11, 0.22), transparent 30%, transparent 68%, rgba(7, 7, 11, 0.8));
 }
 
-@keyframes ridgeDriftOne {
+@keyframes foldDriftOuter {
   0%, 100% {
-    transform: translate3d(calc(var(--parallax-x, 0px) * -0.16), calc(var(--parallax-y, 0px) * -0.12), 0) rotate(-0.2deg);
+    transform: translate3d(calc(var(--parallax-x, 0px) * -0.14), calc(var(--parallax-y, 0px) * -0.12), 0);
   }
   50% {
-    transform: translate3d(calc(var(--parallax-x, 0px) * -0.16 + 4px), calc(var(--parallax-y, 0px) * -0.12 + 3px), 0) rotate(0.25deg);
+    transform: translate3d(calc(var(--parallax-x, 0px) * -0.14 + 5px), calc(var(--parallax-y, 0px) * -0.12 + 3px), 0);
   }
 }
 
-@keyframes ridgeDriftTwo {
+@keyframes foldDriftInner {
   0%, 100% {
-    transform: translate3d(calc(var(--parallax-x, 0px) * 0.18), calc(var(--parallax-y, 0px) * -0.15), 0) rotate(0.15deg);
+    transform: translate3d(calc(var(--parallax-x, 0px) * 0.16), calc(var(--parallax-y, 0px) * -0.14), 0);
   }
   50% {
-    transform: translate3d(calc(var(--parallax-x, 0px) * 0.18 - 3px), calc(var(--parallax-y, 0px) * -0.15 + 2px), 0) rotate(-0.2deg);
+    transform: translate3d(calc(var(--parallax-x, 0px) * 0.16 - 4px), calc(var(--parallax-y, 0px) * -0.14 + 4px), 0);
   }
 }
 
-@keyframes ridgeDriftThree {
+@keyframes foldShimmer {
   0%, 100% {
-    transform: translate3d(calc(var(--parallax-x, 0px) * -0.12), calc(var(--parallax-y, 0px) * 0.17), 0) rotate(-0.15deg);
+    opacity: 0.52;
   }
   50% {
-    transform: translate3d(calc(var(--parallax-x, 0px) * -0.12 + 2px), calc(var(--parallax-y, 0px) * 0.17 - 3px), 0) rotate(0.2deg);
-  }
-}
-
-@keyframes ridgeDriftFour {
-  0%, 100% {
-    transform: translate3d(calc(var(--parallax-x, 0px) * 0.14), calc(var(--parallax-y, 0px) * 0.13), 0) rotate(0.1deg);
-  }
-  50% {
-    transform: translate3d(calc(var(--parallax-x, 0px) * 0.14 - 2px), calc(var(--parallax-y, 0px) * 0.13 + 2px), 0) rotate(-0.15deg);
+    opacity: 0.9;
   }
 }
 
