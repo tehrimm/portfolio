@@ -1,6 +1,12 @@
 const MOBILE_THREAD =
   'M 212 852 C 320 880 450 810 520 760 C 650 690 770 720 800 590 C 820 470 900 410 930 330 C 950 260 970 170 987 75';
 
+const MOBILE_HOME_PAGE_THREAD =
+  'M 212 826 C 320 850 450 790 520 740 C 650 690 770 720 800 590 C 820 470 900 410 930 330 C 950 260 970 170 988 70';
+
+const MOBILE_HOME_PAGE_THREAD_BACK =
+  'M 198 824 C 205 831 215 833 223 827 M 978 66 C 985 73 995 75 1002 70';
+
 const HOME_THREAD =
   'M 252 721 C 308 737 325 705 389 699 C 451 693 478 739 543 716 C 606 694 622 642 680 628 C 739 614 773 669 833 650 C 892 632 902 576 951 553 C 1000 530 1038 558 1073 515 C 1105 475 1088 402 1118 340 C 1141 294 1150 228 1173 169';
 
@@ -214,9 +220,7 @@ function HomeString({ contact = false }) {
       </svg>
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 hidden lg:block ${
-          contact ? 'z-20' : 'z-0'
-        }`}
+        className="pointer-events-none absolute inset-0 z-20 hidden lg:block"
       >
         <HomeHand
           className={`${contact ? 'left-[-1.5%]' : 'left-[1.5%]'} ${
@@ -232,9 +236,7 @@ function HomeString({ contact = false }) {
       </div>
       <svg
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 hidden h-full w-full opacity-75 lg:block ${
-          contact ? 'z-[25]' : 'z-[5]'
-        }`}
+        className="pointer-events-none absolute inset-0 z-[25] hidden h-full w-full opacity-75 lg:block"
         viewBox="0 0 1440 900"
         preserveAspectRatio="none"
         fill="none"
@@ -276,8 +278,101 @@ function HomeString({ contact = false }) {
         ))}
       </svg>
       <div className="lg:hidden">
-        <AmbientString />
+        {contact ? <AmbientString /> : <MobileHomeString />}
       </div>
+    </>
+  );
+}
+
+function MobileHomeString() {
+  return (
+    <>
+      <svg
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 h-full w-full opacity-90"
+        viewBox="0 0 1200 900"
+        preserveAspectRatio="none"
+        fill="none"
+      >
+        <defs>
+          <filter id="mobileHomeRedGlow" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="2.5" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+        <path
+          d={MOBILE_HOME_PAGE_THREAD_BACK}
+          stroke="#ff2a4b"
+          strokeWidth="2"
+          strokeLinecap="round"
+        />
+        <path
+          d={MOBILE_HOME_PAGE_THREAD}
+          stroke="#ff2a4b"
+          strokeOpacity=".2"
+          strokeWidth="5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          filter="url(#mobileHomeRedGlow)"
+        />
+        <path
+          d={MOBILE_HOME_PAGE_THREAD}
+          stroke="#ff2a4b"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          filter="url(#mobileHomeRedGlow)"
+        />
+      </svg>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-20"
+      >
+        <HomeHand className="bottom-[2%] left-[2%] h-[15%] w-[24%]" />
+        <HomeHand className="right-[2%] top-[1.5%] h-[15%] w-[24%]" flip />
+      </div>
+      <svg
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-[25] h-full w-full opacity-75"
+        viewBox="0 0 1200 900"
+        preserveAspectRatio="none"
+        fill="none"
+      >
+        {MOBILE_HOME_THREAD_FRONT.map((path, index) => (
+          <g
+            key={index}
+            transform={
+              index % 2 === 0 ? 'translate(144 392)' : 'translate(-142 -65)'
+            }
+          >
+            <path
+              d={path}
+              stroke="#35151f"
+              strokeWidth="4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <path
+              d={path}
+              stroke="#f12c49"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              filter="url(#mobileHomeRedGlow)"
+            />
+            <path
+              d={path}
+              stroke="#ffc2cb"
+              strokeOpacity=".72"
+              strokeWidth=".65"
+              strokeLinecap="round"
+            />
+          </g>
+        ))}
+      </svg>
     </>
   );
 }

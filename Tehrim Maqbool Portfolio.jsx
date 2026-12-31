@@ -1089,7 +1089,7 @@ const ResumeModal = ({ isOpen, onClose, theme }) => {
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-medium text-sm text-white transition-transform hover:scale-[1.02]"
             style={{ backgroundColor: theme.primary }}
           >
-            <Download className="w-4 h-4" /> Request Full PDF
+            <Download className="w-4 h-4" /> download resume
           </a>
           <button
             onClick={onClose}
