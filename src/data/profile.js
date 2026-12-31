@@ -1,15 +1,14 @@
 export const PROFILE = {
   name: 'Tehrim Maqbool',
   monogram: 'TM',
-  role: 'Software Engineer & UI/UX',
+  role: 'Software Engineer · Technical Support',
   university: 'Air University',
   location: 'Islamabad, Pakistan',
-  batch: '2022–2026',
-  idCode: 'ID · 2201-AU',
+  classYear: 'Class of 2026',
   degree: 'BS Software Eng.',
-  email: 'tehrim.maqbool@example.com',
+  email: 'tehrimm8@gmail.com',
   github: 'https://github.com/tehrimm',
-  linkedin: 'https://www.linkedin.com/in/tehrim-maqbool-8800392b1',
+  linkedin: 'https://www.linkedin.com/in/tehrim-maqbool-8800392b1/',
 };
 
 export const NAV_ITEMS = [
