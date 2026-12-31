@@ -18,7 +18,7 @@ export function ContactPage({ copiedEmail, onCopyEmail }) {
   };
 
   return (
-    <section className="relative py-16 sm:py-24 overflow-hidden animate-fade-in">
+    <section className="relative overflow-hidden pt-44 pb-36 sm:pt-28 sm:pb-24 lg:py-24 animate-fade-in">
       <RedStringOfFate variant="contact" />
       <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-12">
@@ -30,9 +30,9 @@ export function ContactPage({ copiedEmail, onCopyEmail }) {
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-12 gap-8 items-start">
+        <div className="grid max-w-[calc(100%-3rem)] mx-auto lg:max-w-none lg:grid-cols-12 gap-8 items-start">
           {/* Contact Info Card */}
-          <div className="lg:col-span-5 rounded-3xl border border-[#ff2a4b]/25 bg-[#0c0c12] p-7 space-y-6">
+          <div className="lg:col-span-5 rounded-3xl border border-[#ff2a4b]/25 bg-[#0c0c12]/55 backdrop-blur-xl p-7 space-y-6">
             <div>
               <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 mb-1">
                 Email
@@ -92,7 +92,7 @@ export function ContactPage({ copiedEmail, onCopyEmail }) {
           </div>
 
           {/* Interactive Message Form + Fold Send CTA */}
-          <div className="lg:col-span-7 rounded-3xl border border-white/10 bg-[#0c0c12] p-7 space-y-5">
+          <div className="lg:col-span-7 rounded-3xl border border-white/10 bg-[#0c0c12]/55 backdrop-blur-xl p-7 space-y-5">
             <div className="grid sm:grid-cols-2 gap-4">
               <div>
                 <label className="block font-mono text-[10px] uppercase tracking-wider text-zinc-400 mb-2">

@@ -358,7 +358,7 @@ export function HomePage({
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center">
           <div className="rounded-3xl border border-[#ff2a4b]/25 bg-[#0c0c12] p-8 sm:p-12 shadow-[0_0_60px_-20px_rgba(255,42,75,0.3)]">
             <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#ff2a4b] mb-3">
-              <Sparkles className="w-3.5 h-3.5" /> Red String of Fate
+            
             </span>
             <h2 className="font-display text-3xl sm:text-5xl font-bold text-white mb-4">
               Let&apos;s build something memorable together.

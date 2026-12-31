@@ -1,14 +1,17 @@
-const DESKTOP_THREAD =
-  'M 101 371 C 84 355 86 326 86 300 V 272 Q 86 240 118 240 H 476 Q 508 240 508 272 V 588 Q 508 620 476 620 H 118 Q 86 620 86 588 V 420 C 86 399 101 389 120 394 C 225 422 390 425 510 392 C 530 387 538 370 538 345 V 275 Q 538 242 571 242 H 1078 Q 1110 242 1110 274 V 585 Q 1110 618 1078 618 H 572 Q 538 618 538 585 V 428 C 538 400 556 388 580 392 C 770 424 930 340 1077 214 C 1088 204 1094 198 1100 198';
-
 const MOBILE_THREAD =
-  'M 98 375 C 50 370 30 360 30 330 V 234 Q 30 202 62 202 H 1138 Q 1170 202 1170 234 V 468 Q 1170 500 1138 500 H 62 Q 30 500 30 468 V 420 C 30 402 48 392 68 398 C 250 430 850 430 1165 500 C 1180 510 1170 535 1170 558 V 814 Q 1170 846 1138 846 H 62 Q 30 846 30 814 V 560 Q 30 530 62 530 H 1138 Q 1170 530 1170 558 C 1170 390 1140 255 1100 194';
+  'M 212 852 C 320 880 450 810 520 760 C 650 690 770 720 800 590 C 820 470 900 410 930 330 C 950 260 970 170 987 75';
 
 const HOME_THREAD =
   'M 252 721 C 308 737 325 705 389 699 C 451 693 478 739 543 716 C 606 694 622 642 680 628 C 739 614 773 669 833 650 C 892 632 902 576 951 553 C 1000 530 1038 558 1073 515 C 1105 475 1088 402 1118 340 C 1141 294 1150 228 1173 169';
 
 const HOME_THREAD_BACK =
   'M 235 719 C 245 726 256 729 268 725 M 1164 165 C 1173 171 1181 174 1189 169';
+
+const CONTACT_HOME_THREAD =
+  'M 162 776 C 218 792 325 705 389 699 C 451 693 478 739 543 716 C 606 694 622 642 680 628 C 739 614 773 669 833 650 C 892 632 902 576 951 553 C 1000 530 1038 558 1073 515 C 1105 475 1088 402 1118 340 C 1141 294 1150 228 1173 169';
+
+const CONTACT_HOME_THREAD_BACK =
+  'M 145 774 C 155 781 166 783 178 779 M 1164 165 C 1173 171 1181 174 1189 169';
 
 const HOME_THREAD_FRONT = [
   'M 230 735 C 219 731 215 721 220 714 C 226 706 238 708 243 716 C 248 724 245 734 237 738 C 229 742 220 736 222 728 C 224 721 234 719 239 724 C 245 730 241 739 234 742 C 226 746 216 741 216 733 C 215 725 224 718 232 721 C 240 724 243 735 238 742 C 233 750 220 750 215 741',
@@ -17,73 +20,12 @@ const HOME_THREAD_FRONT = [
   'M 1191 155 C 1187 151 1189 146 1194 146 C 1199 146 1201 151 1197 154 C 1193 156 1190 153 1193 150 C 1196 148 1201 151 1201 155 C 1201 160 1195 163 1191 160',
 ];
 
-function HumanHand({ className, flip = false, gradientId, tone = 'neutral' }) {
-  const palette =
-    tone === 'plum'
-      ? {
-          light: '#e5c7d5',
-          mid: '#a9769a',
-          dark: '#452f5f',
-          outline: '#c8b4db',
-          crease: '#452f5f',
-          highlight: '#f4e3eb',
-        }
-      : {
-          light: '#e9e0e1',
-          mid: '#b9adaf',
-          dark: '#76696e',
-          outline: '#493d42',
-          crease: '#67575d',
-          highlight: '#f5eded',
-        };
-
-  return (
-    <svg
-      aria-hidden="true"
-      className={`pointer-events-none absolute ${className}`}
-      viewBox="0 0 130 150"
-      preserveAspectRatio="none"
-      fill="none"
-    >
-      <defs>
-        <linearGradient id={gradientId} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor={palette.light} />
-          <stop offset="48%" stopColor={palette.mid} />
-          <stop offset="100%" stopColor={palette.dark} />
-        </linearGradient>
-      </defs>
-      <g transform={flip ? 'translate(130 150) rotate(180)' : undefined}>
-        <path
-          d="M18 150c3-18 9-35 18-51l13-22c5-8 8-17 13-23 6-9 14-15 23-21l18-16c6-6 12-6 16-2 4 5 0 10-4 14L98 44c10-5 20-9 25-4 4 4 1 9-3 12l-17 14c9-5 17-6 21-2 4 5 0 9-5 12l-17 11c7-3 14-2 16 3 2 5-3 9-7 12l-18 12c-7 5-12 14-16 24l-5 16Z"
-          fill={`url(#${gradientId})`}
-          stroke={palette.outline}
-          strokeWidth="1.25"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M72 83c-7-6-13-13-18-19-4-5-10-4-13 0-4 5-1 10 3 14l11 13c4 5 10 5 14 1l14-15c8-8 16-13 23-17l11-22c3-5 2-10-2-11-5-1-8 3-11 7L91 49M82 53c7 3 12 9 14 16m-24-3c7 1 13 5 16 11m-20 1c8-1 15 2 20 8m-31-1c-1 10 5 18 14 21m-34 25c11 1 22 6 31 13"
-          fill={`url(#${gradientId})`}
-          stroke={palette.outline}
-          strokeWidth="1.1"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M84 43c5 1 9 4 11 8m9-14c4 0 7 2 9 5m-9 19c4 0 8 2 10 5m-8 20c4-1 7 0 9 3m-45 5c6-5 13-7 19-6m-20 17c7-3 15-2 21 2m-43 22c9 2 16 6 22 11"
-          stroke={palette.crease}
-          strokeOpacity=".75"
-          strokeWidth="1.1"
-          strokeLinecap="round"
-        />
-        <path
-          d="M108 18c3-3 7-4 10-2m4 18c3-3 6-4 9-3m-17 22c3-3 6-4 9-3m-64 8c2-3 5-4 8-3m-5 75c10 2 20 6 29 12"
-          stroke={palette.highlight}
-          strokeWidth="1.1"
-          strokeLinecap="round"
-        />
-      </g>
-    </svg>
-  );
-}
+const MOBILE_HOME_THREAD_FRONT = [
+  'M 68 434 C 57 430 55 420 61 414 C 68 408 79 412 82 420 C 85 428 79 436 71 438 C 63 440 57 434 60 427 C 63 420 72 419 77 425 C 82 431 77 438 70 440 C 62 442 56 436 57 429 C 58 421 67 417 74 421 C 81 425 82 435 76 441 C 70 447 59 445 55 439',
+  'M 1130 135 C 1119 131 1117 121 1123 115 C 1130 109 1141 113 1144 121 C 1147 129 1141 137 1133 139 C 1125 141 1119 135 1122 128 C 1125 121 1134 120 1139 126 C 1144 132 1139 139 1132 141 C 1124 143 1118 137 1119 130 C 1120 122 1129 118 1136 122 C 1143 126 1144 136 1138 142 C 1132 148 1121 146 1117 140',
+  'M 63 434 C 59 430 61 425 66 425 C 71 425 73 430 69 433 C 65 435 62 432 65 429 C 68 427 73 430 73 434 C 73 439 67 442 63 439',
+  'M 1125 135 C 1121 131 1123 126 1128 126 C 1133 126 1135 131 1131 134 C 1127 136 1124 133 1127 130 C 1130 128 1135 131 1135 135 C 1135 140 1129 143 1125 140',
+];
 
 function HomeHand({ className, flip = false }) {
   return (
@@ -123,75 +65,21 @@ function HomeHand({ className, flip = false }) {
   );
 }
 
-function Thread({ path, filterId }) {
-  return (
-    <>
-      <path
-        d={path}
-        stroke="#ff2a4b"
-        strokeOpacity="0.22"
-        strokeWidth="8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d={path}
-        stroke="#ff2a4b"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeDasharray="16 12"
-        filter={`url(#${filterId})`}
-        className="animate-thread-flow"
-      />
-    </>
-  );
-}
-
 function ContactString() {
   return (
     <>
-      <svg
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 hidden h-full w-full opacity-85 lg:block"
-        viewBox="0 0 1200 720"
-        preserveAspectRatio="none"
-        fill="none"
-      >
-        <defs>
-          <filter id="contactRedGlow" x="-20%" y="-20%" width="140%" height="140%">
-            <feGaussianBlur stdDeviation="3" result="blur" />
-            <feMerge>
-              <feMergeNode in="blur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
-        </defs>
-        <Thread path={DESKTOP_THREAD} filterId="contactRedGlow" />
-        <circle cx="508" cy="272" r="4" fill="#ff2a4b" />
-        <circle cx="538" cy="428" r="4" fill="#ff2a4b" />
-      </svg>
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden lg:block">
-        <HumanHand
-          className="left-[-1.42%] top-[51.53%] w-[10.833%] -translate-y-[16.667%]"
-          gradientId="desktopHandSkinLeft"
-        />
-        <HumanHand
-          className="right-[-1.25%] top-[27.5%] w-[10.833%] -translate-y-[83.333%]"
-          gradientId="desktopHandSkinRight"
-          flip
-        />
+      <div className="hidden lg:block">
+        <HomeString contact />
       </div>
-
       <svg
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full opacity-85 lg:hidden"
+        className="pointer-events-none absolute inset-0 z-0 h-full w-full opacity-85 lg:hidden"
         viewBox="0 0 1200 900"
         preserveAspectRatio="none"
         fill="none"
       >
         <defs>
-          <filter id="mobileRedGlow" x="-20%" y="-20%" width="140%" height="140%">
+          <filter id="mobileContactRedGlow" x="-20%" y="-20%" width="140%" height="140%">
             <feGaussianBlur stdDeviation="2.5" result="blur" />
             <feMerge>
               <feMergeNode in="blur" />
@@ -199,25 +87,89 @@ function ContactString() {
             </feMerge>
           </filter>
         </defs>
-        <Thread path={MOBILE_THREAD} filterId="mobileRedGlow" />
-        <circle cx="402" cy="558" r="3.5" fill="#ff2a4b" />
-      </svg>
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 lg:hidden">
-        <HumanHand
-          className="left-[-1.42%] top-[41.667%] w-[10.833%] -translate-y-[16.667%]"
-          gradientId="mobileHandSkinLeft"
+        <path
+            d="M 198 850 C 205 857 215 859 223 853 M 977 71 C 984 78 994 80 1001 75"
+          stroke="#ff2a4b"
+          strokeWidth="2"
+          strokeLinecap="round"
         />
-        <HumanHand
-          className="right-[-1.25%] top-[21.556%] w-[10.833%] -translate-y-[83.333%]"
-          gradientId="mobileHandSkinRight"
+          <path
+            d={MOBILE_THREAD}
+            stroke="#ff2a4b"
+            strokeOpacity=".2"
+            strokeWidth="5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            filter="url(#mobileContactRedGlow)"
+          />
+          <path
+            d={MOBILE_THREAD}
+            stroke="#ff2a4b"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            filter="url(#mobileContactRedGlow)"
+          />
+      </svg>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-20 lg:hidden"
+      >
+        <HomeHand
+          className="bottom-[2%] left-[2%] w-[24%] sm:w-[16%]"
+        />
+        <HomeHand
+          className="right-[2%] top-[5%] w-[24%] sm:w-[16%]"
           flip
         />
       </div>
+      <svg
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-[25] h-full w-full opacity-75 lg:hidden"
+        viewBox="0 0 1200 900"
+        preserveAspectRatio="none"
+        fill="none"
+      >
+        {MOBILE_HOME_THREAD_FRONT.map((path, index) => (
+          <g
+            key={index}
+            transform={
+              index % 2 === 0 ? 'translate(144 418)' : 'translate(-143 -60)'
+            }
+          >
+            <path
+              d={path}
+              stroke="#35151f"
+              strokeWidth="4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <path
+              d={path}
+              stroke="#f12c49"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              filter="url(#mobileContactRedGlow)"
+            />
+            <path
+              d={path}
+              stroke="#ffc2cb"
+              strokeOpacity=".72"
+              strokeWidth=".65"
+              strokeLinecap="round"
+            />
+          </g>
+        ))}
+      </svg>
     </>
   );
 }
 
-function HomeString() {
+function HomeString({ contact = false }) {
+  const thread = contact ? CONTACT_HOME_THREAD : HOME_THREAD;
+  const threadBack = contact ? CONTACT_HOME_THREAD_BACK : HOME_THREAD_BACK;
+
   return (
     <>
       <svg
@@ -237,14 +189,14 @@ function HomeString() {
           </filter>
         </defs>
         <path
-          d={HOME_THREAD_BACK}
+          d={threadBack}
           stroke="#ff2a4b"
           strokeWidth="2"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
         <path
-          d={HOME_THREAD}
+          d={thread}
           stroke="#ff2a4b"
           strokeOpacity=".2"
           strokeWidth="4"
@@ -253,16 +205,25 @@ function HomeString() {
           filter="url(#homeRedGlow)"
         />
         <path
-          d={HOME_THREAD}
+          d={thread}
           stroke="#ff2a4b"
           strokeWidth="1.8"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
       </svg>
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 hidden lg:block">
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-0 hidden lg:block ${
+          contact ? 'z-20' : 'z-0'
+        }`}
+      >
         <HomeHand
-          className="bottom-[1.5%] left-[1.5%] h-[43.2%] w-[24.5%]"
+          className={`${contact ? 'left-[-1.5%]' : 'left-[1.5%]'} ${
+            contact
+              ? 'bottom-[-4%] h-[42.8%] w-[19.5%]'
+              : 'bottom-[1.5%] h-[43.2%] w-[24.5%]'
+          }`}
         />
         <HomeHand
           className="right-[1.5%] top-[1.5%] h-[41.1%] w-[26%]"
@@ -271,7 +232,9 @@ function HomeString() {
       </div>
       <svg
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[5] hidden h-full w-full opacity-75 lg:block"
+        className={`pointer-events-none absolute inset-0 hidden h-full w-full opacity-75 lg:block ${
+          contact ? 'z-[25]' : 'z-[5]'
+        }`}
         viewBox="0 0 1440 900"
         preserveAspectRatio="none"
         fill="none"
@@ -280,7 +243,11 @@ function HomeString() {
           <g
             key={index}
             transform={
-              index % 2 === 0 ? 'translate(22 -14)' : 'translate(-22 14)'
+              index % 2 === 0
+                ? contact
+                  ? 'translate(-68 41)'
+                  : 'translate(22 -14)'
+                : 'translate(-22 14)'
             }
           >
             <path
