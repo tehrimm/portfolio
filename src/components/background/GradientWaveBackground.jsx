@@ -1,16 +1,5 @@
 import { useEffect, useRef } from 'react';
 
-const LIGHT_PARTICLES = [
-  { left: '12%', top: '18%', delay: '-2s' },
-  { left: '26%', top: '72%', delay: '-8s' },
-  { left: '39%', top: '34%', delay: '-5s' },
-  { left: '54%', top: '82%', delay: '-11s' },
-  { left: '68%', top: '21%', delay: '-4s' },
-  { left: '77%', top: '57%', delay: '-9s' },
-  { left: '89%', top: '32%', delay: '-6s' },
-  { left: '93%', top: '78%', delay: '-1s' },
-];
-
 export function GradientWaveBackground({ theme }) {
   const backgroundRef = useRef(null);
 
@@ -67,128 +56,145 @@ export function GradientWaveBackground({ theme }) {
       }}
       aria-hidden="true"
     >
-      <div className="atmosphere-wash atmosphere-wash--one" />
-      <div className="atmosphere-wash atmosphere-wash--two" />
-      <div className="atmosphere-wash atmosphere-wash--three" />
-      <div className="atmosphere-wash atmosphere-wash--four" />
-      <div className="atmosphere-rays" />
-
       <svg
-        className="atmosphere-dapple"
+        className="atmosphere-ridges"
         viewBox="0 0 1440 900"
         preserveAspectRatio="none"
         focusable="false"
       >
         <defs>
-          <filter id="dapple-soft-edge" x="-25%" y="-25%" width="150%" height="150%">
-            <feTurbulence
-              type="fractalNoise"
-              baseFrequency="0.018 0.026"
-              numOctaves="2"
-              seed="8"
-              result="leaf-noise"
-            />
-            <feDisplacementMap
-              in="SourceGraphic"
-              in2="leaf-noise"
-              scale="22"
-              xChannelSelector="R"
-              yChannelSelector="G"
-              result="soft-shape"
-            />
-            <feGaussianBlur in="soft-shape" stdDeviation="5" />
-          </filter>
-          <radialGradient id="dapple-light">
-            <stop offset="0%" stopColor="var(--atmosphere-glint)" stopOpacity="0.6" />
-            <stop offset="48%" stopColor="var(--atmosphere-two)" stopOpacity="0.38" />
-            <stop offset="100%" stopColor="var(--atmosphere-one)" stopOpacity="0" />
-          </radialGradient>
-          <radialGradient id="dapple-cool">
-            <stop offset="0%" stopColor="var(--atmosphere-accent)" stopOpacity="0.44" />
-            <stop offset="55%" stopColor="var(--atmosphere-three)" stopOpacity="0.3" />
-            <stop offset="100%" stopColor="var(--atmosphere-one)" stopOpacity="0" />
-          </radialGradient>
-          <linearGradient id="dapple-shadow" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#020207" stopOpacity="0.05" />
-            <stop offset="55%" stopColor="#020207" stopOpacity="0.42" />
-            <stop offset="100%" stopColor="#020207" stopOpacity="0.08" />
+          <linearGradient id="wall-spectrum" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="var(--atmosphere-one)" stopOpacity="0.08" />
+            <stop offset="35%" stopColor="var(--atmosphere-glint)" stopOpacity="0.14" />
+            <stop offset="70%" stopColor="var(--atmosphere-three)" stopOpacity="0.11" />
+            <stop offset="100%" stopColor="var(--atmosphere-two)" stopOpacity="0.07" />
           </linearGradient>
+          <linearGradient id="ridge-spectrum" x1="0%" y1="20%" x2="100%" y2="80%">
+            <stop offset="0%" stopColor="var(--atmosphere-one)" />
+            <stop offset="24%" stopColor="var(--atmosphere-glint)" />
+            <stop offset="53%" stopColor="var(--atmosphere-two)" />
+            <stop offset="78%" stopColor="var(--atmosphere-three)" />
+            <stop offset="100%" stopColor="var(--atmosphere-accent)" />
+          </linearGradient>
+          <linearGradient id="ridge-shadow" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stopColor="#03030a" stopOpacity="0.08" />
+            <stop offset="48%" stopColor="#020208" stopOpacity="0.38" />
+            <stop offset="100%" stopColor="#07070b" stopOpacity="0.02" />
+          </linearGradient>
+          <filter id="ridge-halo" x="-20%" y="-100%" width="140%" height="300%">
+            <feGaussianBlur stdDeviation="11" />
+          </filter>
+          <filter id="ridge-softness" x="-10%" y="-20%" width="120%" height="140%">
+            <feGaussianBlur stdDeviation="24" />
+          </filter>
         </defs>
 
-        <g className="dapple-float dapple-float--one" filter="url(#dapple-soft-edge)">
+        <rect width="1440" height="900" fill="url(#wall-spectrum)" />
+
+        <g className="ridge-layer ridge-layer--one">
           <path
-            d="M66 141C118 87 188 104 212 143C244 192 208 234 164 242C112 251 69 227 53 196C42 175 47 161 66 141Z"
-            fill="url(#dapple-light)"
+            d="M-110 255C61 183 126 86 274 111C400 132 443 264 587 245C725 226 742 93 883 76C1039 57 1085 227 1229 246C1361 263 1437 172 1550 150L1550 292C1407 318 1352 364 1215 337C1061 306 1016 164 884 174C758 183 728 312 583 330C418 351 372 207 255 213C123 219 71 328-110 389Z"
+            fill="url(#ridge-shadow)"
+            filter="url(#ridge-softness)"
           />
           <path
-            d="M257 71C306 53 363 74 378 111C391 145 355 179 315 171C275 164 233 137 233 109C233 92 240 80 257 71Z"
-            fill="url(#dapple-cool)"
+            d="M-110 255C61 183 126 86 274 111C400 132 443 264 587 245C725 226 742 93 883 76C1039 57 1085 227 1229 246C1361 263 1437 172 1550 150"
+            fill="none"
+            stroke="url(#ridge-spectrum)"
+            strokeWidth="28"
+            strokeLinecap="round"
+            opacity="0.22"
+            filter="url(#ridge-halo)"
           />
           <path
-            d="M92 271C128 244 178 252 195 280C212 309 182 335 150 337C115 339 80 322 75 300C71 288 80 280 92 271Z"
-            fill="url(#dapple-shadow)"
+            d="M-110 255C61 183 126 86 274 111C400 132 443 264 587 245C725 226 742 93 883 76C1039 57 1085 227 1229 246C1361 263 1437 172 1550 150"
+            fill="none"
+            stroke="url(#ridge-spectrum)"
+            strokeWidth="2"
+            strokeLinecap="round"
+            opacity="0.72"
           />
         </g>
 
-        <g className="dapple-float dapple-float--two" filter="url(#dapple-soft-edge)">
+        <g className="ridge-layer ridge-layer--two">
           <path
-            d="M793 104C829 66 889 70 920 101C945 127 925 164 889 174C851 185 797 165 782 140C772 124 780 115 793 104Z"
-            fill="url(#dapple-cool)"
+            d="M-120 525C56 460 153 353 294 380C434 407 456 545 600 539C751 532 799 386 929 392C1065 398 1101 539 1247 562C1370 581 1467 498 1554 478"
+            fill="none"
+            stroke="url(#ridge-spectrum)"
+            strokeWidth="38"
+            strokeLinecap="round"
+            opacity="0.14"
+            filter="url(#ridge-halo)"
           />
           <path
-            d="M1034 178C1080 128 1146 131 1175 164C1201 194 1174 231 1138 243C1092 258 1043 237 1024 211C1014 197 1022 188 1034 178Z"
-            fill="url(#dapple-light)"
+            d="M-120 525C56 460 153 353 294 380C434 407 456 545 600 539C751 532 799 386 929 392C1065 398 1101 539 1247 562C1370 581 1467 498 1554 478"
+            fill="none"
+            stroke="url(#ridge-shadow)"
+            strokeWidth="16"
+            strokeLinecap="round"
+            opacity="0.62"
           />
           <path
-            d="M889 256C921 226 972 227 989 252C1007 279 981 308 949 311C917 315 881 296 878 277C875 268 880 262 889 256Z"
-            fill="url(#dapple-shadow)"
-          />
-        </g>
-
-        <g className="dapple-float dapple-float--three" filter="url(#dapple-soft-edge)">
-          <path
-            d="M314 473C357 426 424 431 449 464C470 493 444 530 406 541C365 554 316 535 298 508C286 491 299 483 314 473Z"
-            fill="url(#dapple-cool)"
-          />
-          <path
-            d="M536 571C575 526 642 521 673 551C703 581 677 621 637 632C592 645 542 622 525 599C513 583 523 577 536 571Z"
-            fill="url(#dapple-light)"
-          />
-          <path
-            d="M357 606C389 580 435 584 451 610C467 636 441 660 410 662C378 664 346 649 341 630C338 619 345 613 357 606Z"
-            fill="url(#dapple-shadow)"
+            d="M-120 525C56 460 153 353 294 380C434 407 456 545 600 539C751 532 799 386 929 392C1065 398 1101 539 1247 562C1370 581 1467 498 1554 478"
+            fill="none"
+            stroke="url(#ridge-spectrum)"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            opacity="0.6"
           />
         </g>
 
-        <g className="dapple-float dapple-float--four" filter="url(#dapple-soft-edge)">
+        <g className="ridge-layer ridge-layer--three">
           <path
-            d="M1123 485C1161 449 1221 453 1244 482C1266 510 1241 542 1206 550C1168 559 1123 541 1108 517C1099 503 1109 495 1123 485Z"
-            fill="url(#dapple-light)"
+            d="M-100 756C65 665 159 699 292 751C417 800 525 745 648 651C785 545 894 577 1007 673C1113 762 1235 790 1360 715C1439 667 1498 649 1550 665"
+            fill="none"
+            stroke="url(#ridge-spectrum)"
+            strokeWidth="32"
+            strokeLinecap="round"
+            opacity="0.19"
+            filter="url(#ridge-halo)"
           />
           <path
-            d="M1285 631C1323 591 1384 598 1403 630C1421 660 1392 691 1355 697C1315 704 1274 680 1265 656C1260 643 1272 638 1285 631Z"
-            fill="url(#dapple-cool)"
+            d="M-100 756C65 665 159 699 292 751C417 800 525 745 648 651C785 545 894 577 1007 673C1113 762 1235 790 1360 715C1439 667 1498 649 1550 665"
+            fill="none"
+            stroke="url(#ridge-shadow)"
+            strokeWidth="21"
+            strokeLinecap="round"
+            opacity="0.58"
           />
           <path
-            d="M1080 686C1114 655 1163 661 1178 687C1193 713 1168 739 1137 740C1105 741 1075 723 1070 704C1067 695 1072 691 1080 686Z"
-            fill="url(#dapple-shadow)"
+            d="M-100 756C65 665 159 699 292 751C417 800 525 745 648 651C785 545 894 577 1007 673C1113 762 1235 790 1360 715C1439 667 1498 649 1550 665"
+            fill="none"
+            stroke="url(#ridge-spectrum)"
+            strokeWidth="2"
+            strokeLinecap="round"
+            opacity="0.7"
+          />
+        </g>
+
+        <g className="ridge-layer ridge-layer--four">
+          <path
+            d="M-105 92C75 125 165 228 312 230C465 232 531 106 673 105C810 104 873 223 1012 235C1162 248 1285 144 1550 240"
+            fill="none"
+            stroke="url(#ridge-spectrum)"
+            strokeWidth="15"
+            strokeLinecap="round"
+            opacity="0.14"
+            filter="url(#ridge-halo)"
+          />
+          <path
+            d="M-105 92C75 125 165 228 312 230C465 232 531 106 673 105C810 104 873 223 1012 235C1162 248 1285 144 1550 240"
+            fill="none"
+            stroke="url(#ridge-spectrum)"
+            strokeWidth="1"
+            strokeLinecap="round"
+            opacity="0.52"
           />
         </g>
       </svg>
 
       <div className="atmosphere-cursor-glow" />
       <div className="atmosphere-grain" />
-      {LIGHT_PARTICLES.map((particle) => (
-        <span
-          key={`${particle.left}-${particle.top}`}
-          className="atmosphere-particle"
-          style={{
-            left: particle.left,
-            top: particle.top,
-            animationDelay: particle.delay,
-          }}
-        />
-      ))}
       <div className="atmosphere-vignette" />
     </div>
   );
