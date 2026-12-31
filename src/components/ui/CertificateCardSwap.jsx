@@ -178,7 +178,7 @@ export function CertificateCardSwap({ certificates, theme }) {
                       {certificate.name}
                     </h3>
                     <a
-                      href={`/certificates/${encodeURI(certificate.file)}`}
+                      href={`${import.meta.env.BASE_URL}certificates/${encodeURI(certificate.file)}`}
                       target="_blank"
                       rel="noreferrer"
                       className="border-glow mt-3 inline-flex items-center gap-2 rounded-xl border border-white/20 bg-[#09080f]/75 px-3.5 py-2 text-xs font-medium text-white backdrop-blur-md transition-colors hover:bg-[#09080f]"

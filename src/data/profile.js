@@ -1,3 +1,5 @@
+const PUBLIC_BASE_URL = import.meta.env.BASE_URL;
+
 export const PROFILE = {
   name: 'Tehrim Maqbool',
   monogram: 'TM',
@@ -7,7 +9,7 @@ export const PROFILE = {
   classYear: 'Class of 2026',
   degree: 'BS Software Eng.',
   email: 'tehrimm8@gmail.com',
-  resume: '/Tehrim-Maqbool-CV.pdf',
+  resume: `${PUBLIC_BASE_URL}Tehrim-Maqbool-CV.pdf`,
   github: 'https://github.com/tehrimm',
   linkedin: 'https://www.linkedin.com/in/tehrim-maqbool-8800392b1/',
 };
@@ -106,7 +108,7 @@ const CERTIFICATE_FILES = [
 export const CERTIFICATIONS = CERTIFICATE_FILES.map(({ file, category }) => ({
   file,
   category,
-  preview: `/certificates/previews/${file
+  preview: `${PUBLIC_BASE_URL}certificates/previews/${file
     .replace(/\.pdf$/i, '')
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
