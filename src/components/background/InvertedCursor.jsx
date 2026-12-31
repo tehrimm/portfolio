@@ -35,14 +35,16 @@ export function InvertedCursor() {
 
   if (isTouch) return null;
 
+  const cursorSize = hovering ? 84 : 34;
+
   return (
     <div
       className="fixed top-0 left-0 pointer-events-none z-[9999] rounded-full bg-white mix-blend-difference transition-transform duration-150 ease-out will-change-transform hidden md:block"
       style={{
-        width: hovering ? 64 : 26,
-        height: hovering ? 64 : 26,
+        width: cursorSize,
+        height: cursorSize,
         opacity: visible ? 1 : 0,
-        transform: `translate(${pos.x - (hovering ? 32 : 13)}px, ${pos.y - (hovering ? 32 : 13)}px)`,
+        transform: `translate(${pos.x - cursorSize / 2}px, ${pos.y - cursorSize / 2}px)`,
       }}
     />
   );
