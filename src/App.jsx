@@ -97,7 +97,6 @@ export default function App() {
             projectId={activeProjectId}
             theme={theme}
             onNavigate={navigateTo}
-            onOpenResume={() => setResumeOpen(true)}
           />
         )}
 

@@ -33,8 +33,8 @@ export function ProjectsPage({ theme, onNavigate }) {
           Projects & Case Studies
         </h1>
         <p className="text-zinc-400">
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Project
-          descriptions and case studies will be replaced as work is added.
+          Explore the Hidden Pantry case study. More projects will appear here
+          as they are ready to share.
         </p>
       </div>
 

@@ -84,12 +84,14 @@ export function ProcessStepper({ steps, theme }) {
           <h4 className="font-display text-lg font-bold text-white">
             {currentStep.title}
           </h4>
-          <span
-            className="font-mono text-[11px] px-2.5 py-1 rounded-full border border-white/10"
-            style={{ color: theme.secondary, backgroundColor: `${theme.primary}20` }}
-          >
-            {currentStep.duration}
-          </span>
+          {currentStep.duration && (
+            <span
+              className="font-mono text-[11px] px-2.5 py-1 rounded-full border border-white/10"
+              style={{ color: theme.secondary, backgroundColor: `${theme.primary}20` }}
+            >
+              {currentStep.duration}
+            </span>
+          )}
         </div>
         <p className="text-sm sm:text-base text-zinc-300 leading-relaxed">
           {currentStep.details}

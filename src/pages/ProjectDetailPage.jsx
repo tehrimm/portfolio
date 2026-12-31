@@ -5,8 +5,7 @@ import {
   Sparkles,
   ExternalLink,
   Code2,
-  Eye,
-  Download,
+  ShoppingBag,
 } from 'lucide-react';
 import { LineSidebar } from '../components/projects/LineSidebar';
 import { ProcessStepper } from '../components/projects/ProcessStepper';
@@ -16,7 +15,6 @@ export function ProjectDetailPage({
   projectId,
   theme,
   onNavigate,
-  onOpenResume,
 }) {
   const [activeSectionId, setActiveSectionId] = useState(
     CASE_STUDY_SECTIONS[0].id
@@ -25,6 +23,13 @@ export function ProjectDetailPage({
   const activeProject = useMemo(
     () => PROJECTS.find((p) => p.id === projectId) || PROJECTS[0],
     [projectId]
+  );
+  const visibleSections = useMemo(
+    () =>
+      CASE_STUDY_SECTIONS.filter(
+        (section) => section.id !== 'gallery' || activeProject.gallery.length > 0
+      ),
+    [activeProject]
   );
 
   const activeProjectIndex = PROJECTS.findIndex((p) => p.id === activeProject.id);
@@ -38,7 +43,7 @@ export function ProjectDetailPage({
   useEffect(() => {
     const handleScroll = () => {
       let current = CASE_STUDY_SECTIONS[0].id;
-      for (const sec of CASE_STUDY_SECTIONS) {
+      for (const sec of visibleSections) {
         const el = document.getElementById(sec.id);
         if (el) {
           const rect = el.getBoundingClientRect();
@@ -50,7 +55,7 @@ export function ProjectDetailPage({
     handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, [projectId]);
+  }, [projectId, visibleSections]);
 
   return (
     <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 animate-fade-in">
@@ -89,11 +94,26 @@ export function ProjectDetailPage({
 
         {/* Hero Visual Showcase */}
         <div
-          className={`mt-8 h-64 sm:h-80 lg:h-96 rounded-3xl border border-white/10 bg-gradient-to-br ${activeProject.heroGradient} flex items-center justify-center relative overflow-hidden p-8`}
+          className={`mt-8 h-64 sm:h-80 lg:h-96 rounded-3xl border border-white/10 ${
+            activeProject.image
+              ? 'bg-[#17131a]'
+              : `bg-gradient-to-br ${activeProject.heroGradient}`
+          } flex items-center justify-center relative overflow-hidden p-8`}
         >
-          <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-black/30 backdrop-blur-xl border border-white/20 flex items-center justify-center shadow-2xl">
-            <HeroIcon className="w-12 h-12 sm:w-14 sm:h-14 text-white" />
-          </div>
+          {activeProject.image ? (
+            <>
+              <img
+                src={activeProject.image}
+                alt={`${activeProject.title} mobile app interface showcase`}
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/10" />
+            </>
+          ) : (
+            <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-black/30 backdrop-blur-xl border border-white/20 flex items-center justify-center shadow-2xl">
+              <HeroIcon className="w-12 h-12 sm:w-14 sm:h-14 text-white" />
+            </div>
+          )}
           <span className="absolute bottom-5 right-6 font-mono text-xs text-white/60">
             Case Study · {activeProject.year}
           </span>
@@ -103,7 +123,7 @@ export function ProjectDetailPage({
       {/* Layout with Sticky Line Sidebar */}
       <div className="flex flex-col lg:flex-row gap-10 lg:gap-12">
         <LineSidebar
-          sections={CASE_STUDY_SECTIONS}
+          sections={visibleSections}
           activeId={activeSectionId}
           onNavigate={(id) => {
             const el = document.getElementById(id);
@@ -196,24 +216,26 @@ export function ProjectDetailPage({
             </div>
           </section>
 
-          <section id="gallery" className="scroll-mt-28">
-            <h2 className="font-display text-2xl font-bold text-white mb-5">
-              Showcase Gallery
-            </h2>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {activeProject.gallery.map((item, i) => (
-                <div
-                  key={i}
-                  className={`rounded-2xl border border-white/10 bg-gradient-to-br ${item.accent} p-5 h-44 flex flex-col justify-end`}
-                >
-                  <p className="font-display font-semibold text-white">
-                    {item.label}
-                  </p>
-                  <p className="text-xs text-white/75">{item.desc}</p>
-                </div>
-              ))}
-            </div>
-          </section>
+          {activeProject.gallery.length > 0 && (
+            <section id="gallery" className="scroll-mt-28">
+              <h2 className="font-display text-2xl font-bold text-white mb-5">
+                Showcase Gallery
+              </h2>
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {activeProject.gallery.map((item, i) => (
+                  <div
+                    key={i}
+                    className={`rounded-2xl border border-white/10 bg-gradient-to-br ${item.accent} p-5 h-44 flex flex-col justify-end`}
+                  >
+                    <p className="font-display font-semibold text-white">
+                      {item.label}
+                    </p>
+                    <p className="text-xs text-white/75">{item.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
 
           <section id="process" className="scroll-mt-28">
             <h2 className="font-display text-2xl font-bold text-white mb-2">
@@ -276,8 +298,16 @@ export function ProjectDetailPage({
             <h2 className="font-display text-2xl font-bold text-white mb-4">
               Project Resources
             </h2>
+            {activeProject.resources.status && (
+              <p className="mb-4 max-w-3xl rounded-xl border border-amber-300/15 bg-amber-300/[0.04] p-4 text-sm leading-6 text-zinc-300">
+                {activeProject.resources.status}
+              </p>
+            )}
             <div className="flex flex-wrap gap-3">
-              {!Object.values(activeProject.resources).some(Boolean) && (
+              {!activeProject.resources.live &&
+                !activeProject.resources.source &&
+                !activeProject.resources.playStore &&
+                !activeProject.resources.status && (
                 <p className="text-sm text-zinc-400">
                   Lorem ipsum dolor sit amet, consectetur adipiscing elit.
                 </p>
@@ -290,7 +320,7 @@ export function ProjectDetailPage({
                   className="border-glow inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium text-white"
                   style={{ backgroundColor: theme.primary }}
                 >
-                  <ExternalLink className="w-4 h-4" /> View Live Project
+                  <ExternalLink className="w-4 h-4" /> Open Web App
                 </a>
               )}
               {activeProject.resources.source && (
@@ -303,21 +333,15 @@ export function ProjectDetailPage({
                   <Code2 className="w-4 h-4" /> View Source Code
                 </a>
               )}
-              {activeProject.resources.viewSrs && (
-                <button
-                  onClick={onOpenResume}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium text-white border border-white/15 bg-white/[0.04] hover:bg-white/[0.1]"
+              {activeProject.resources.playStore && (
+                <a
+                  href={activeProject.resources.playStore}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="border-glow inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium text-white border border-white/15 bg-white/[0.04] hover:bg-white/[0.1]"
                 >
-                  <Eye className="w-4 h-4" /> View SRS
-                </button>
-              )}
-              {activeProject.resources.downloadSrs && (
-                <button
-                  onClick={onOpenResume}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium text-white border border-white/15 bg-white/[0.04] hover:bg-white/[0.1]"
-                >
-                  <Download className="w-4 h-4" /> Download SRS
-                </button>
+                  <ShoppingBag className="w-4 h-4" /> Google Play Listing
+                </a>
               )}
             </div>
           </section>

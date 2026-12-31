@@ -27,6 +27,13 @@ export function FlexCarousel({ projects, onSelectProject, theme }) {
                   '--project-accent': theme.accent,
                 }}
               >
+                {project.image && (
+                  <img
+                    className="project-card-art__image"
+                    src={project.image}
+                    alt=""
+                  />
+                )}
                 <div className="flex items-center justify-between">
                   <span className="px-2.5 py-1 rounded-full text-[10px] font-mono uppercase tracking-wider bg-black/40 backdrop-blur-md text-white/90 border border-white/10">
                     {project.category}
