@@ -7,6 +7,7 @@ export const PROFILE = {
   classYear: 'Class of 2026',
   degree: 'BS Software Eng.',
   email: 'tehrimm8@gmail.com',
+  resume: '/Tehrim-Maqbool-CV.pdf',
   github: 'https://github.com/tehrimm',
   linkedin: 'https://www.linkedin.com/in/tehrim-maqbool-8800392b1/',
 };
@@ -89,7 +90,7 @@ export const CERTIFICATIONS = [
 ];
 
 export const SKILLS = {
-  Languages: ['Dart', 'Python', 'Java', 'C++', 'JavaScript', 'SQL'],
+  Languages: ['Dart', 'Python', 'Java', 'C++', 'JavaScript', 'SQL', 'Bash', 'PowerShell'],
   'Frameworks & Tools': ['Flutter', 'React', 'Firebase', 'TensorFlow Lite', 'SQLite', 'MySQL', 'JDBC', 'Java Swing', 'Git'],
   'Design & Methodologies': ['Figma', 'UI/UX Design', 'Wireframing', 'Prototyping', 'Design Systems', 'MVC Pattern', 'OOP', 'Agile / Scrum'],
 };
@@ -107,4 +108,15 @@ export const TECH_MARQUEE = [
   'JavaScript',
   'Dart',
   'Git',
+  'SQL',
+  'Bash',
+  'PowerShell',
+  'FastAPI',
+  'MongoDB',
+  'MySQL',
+  'Postman',
+  'Docker',
+  'Google Cloud Run',
+  'REST APIs',
+  'Linux',
 ];

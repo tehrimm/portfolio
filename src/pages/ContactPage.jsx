@@ -2,9 +2,10 @@ import { useState } from 'react';
 import { Check, Copy, Github, Linkedin } from 'lucide-react';
 import { RedStringOfFate } from '../components/ui/RedStringOfFate';
 import { FoldSend } from '../components/ui/FoldSend';
+import { MarbledInkType } from '../components/ui/MarbledInkType';
 import { PROFILE } from '../data/profile';
 
-export function ContactPage({ copiedEmail, onCopyEmail }) {
+export function ContactPage({ copiedEmail, onCopyEmail, theme }) {
   const [contactForm, setContactForm] = useState({
     name: '',
     email: '',
@@ -22,8 +23,8 @@ export function ContactPage({ copiedEmail, onCopyEmail }) {
       <RedStringOfFate variant="contact" />
       <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-12">
-          <h1 className="font-display text-4xl sm:text-5xl font-bold text-white mb-4">
-            Get in Touch
+          <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl font-black tracking-tight text-white mb-4">
+            <MarbledInkType theme={theme}>Get in Touch</MarbledInkType>
           </h1>
           <p className="text-zinc-400">
             Have an idea, internship opportunity, or collaboration in mind? Send a note below and I&apos;ll respond promptly.

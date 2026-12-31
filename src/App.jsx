@@ -112,6 +112,7 @@ export default function App() {
           <ContactPage
             copiedEmail={copiedEmail}
             onCopyEmail={handleCopyEmail}
+            theme={theme}
           />
         )}
       </main>
