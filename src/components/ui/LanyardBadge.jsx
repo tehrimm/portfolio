@@ -1,6 +1,6 @@
-import { useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { MapPin } from 'lucide-react';
-import { animate, motion, useMotionValue } from 'framer-motion';
+import { animate, motion, useMotionValue, useReducedMotion } from 'framer-motion';
 import { QRCodeSVG } from 'qrcode.react';
 import { PROFILE } from '../../data/profile';
 import faceImage from '../../../face.jpeg';
@@ -8,11 +8,39 @@ import faceImage from '../../../face.jpeg';
 export function LanyardBadge({ theme }) {
   const cardRef = useRef(null);
   const dragRef = useRef(null);
+  const swingControls = useRef([]);
   const x = useMotionValue(0);
   const y = useMotionValue(0);
+  const rotation = useMotionValue(0);
+  const prefersReducedMotion = useReducedMotion();
   const [dragOffset, setDragOffset] = useState({ x: 0, y: 0 });
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
   const strapPath = `M 142.5 6 C ${142.5 + dragOffset.x * 0.08} 44, ${142.5 + dragOffset.x * 0.72} ${70 + dragOffset.y * 0.55}, ${142.5 + dragOffset.x} ${120 + dragOffset.y}`;
+
+  const startIdleSwing = useCallback(() => {
+    swingControls.current.forEach((control) => control.stop());
+    if (prefersReducedMotion) {
+      rotation.set(0);
+      return;
+    }
+
+    const startRotation = rotation.get();
+    swingControls.current = [
+      animate(rotation, [startRotation, 2.5, -2.5, startRotation], {
+        duration: 4.2,
+        ease: 'easeInOut',
+        times: [0, 0.25, 0.75, 1],
+        repeat: Infinity,
+      }),
+    ];
+  }, [prefersReducedMotion, rotation]);
+
+  useEffect(() => {
+    startIdleSwing();
+    return () => {
+      swingControls.current.forEach((control) => control.stop());
+    };
+  }, [startIdleSwing]);
 
   const handleMouseMove = (e) => {
     if (!cardRef.current) return;
@@ -25,6 +53,9 @@ export function LanyardBadge({ theme }) {
   const handleMouseLeave = () => setTilt({ rx: 0, ry: 0 });
 
   const handlePointerDown = (event) => {
+    swingControls.current.forEach((control) => control.stop());
+    swingControls.current = [];
+    rotation.stop();
     x.stop();
     y.stop();
     dragRef.current = {
@@ -51,9 +82,32 @@ export function LanyardBadge({ theme }) {
   const handlePointerUp = (event) => {
     if (dragRef.current?.pointerId !== event.pointerId) return;
     dragRef.current = null;
+    let completed = 0;
+    const resumeSwing = () => {
+      completed += 1;
+      if (completed === 3) startIdleSwing();
+    };
     const syncStrap = () => setDragOffset({ x: x.get(), y: y.get() });
-    animate(x, 0, { type: 'spring', stiffness: 120, damping: 14, onUpdate: syncStrap });
-    animate(y, 0, { type: 'spring', stiffness: 120, damping: 14, onUpdate: syncStrap });
+    animate(x, 0, {
+      type: 'spring',
+      stiffness: 120,
+      damping: 14,
+      onUpdate: syncStrap,
+      onComplete: resumeSwing,
+    });
+    animate(y, 0, {
+      type: 'spring',
+      stiffness: 120,
+      damping: 14,
+      onUpdate: syncStrap,
+      onComplete: resumeSwing,
+    });
+    animate(rotation, 0, {
+      type: 'spring',
+      stiffness: 120,
+      damping: 14,
+      onComplete: resumeSwing,
+    });
   };
 
   return (
@@ -90,7 +144,7 @@ export function LanyardBadge({ theme }) {
 
         <motion.div
           className="flex touch-none flex-col items-center cursor-grab active:cursor-grabbing"
-          style={{ x, y }}
+          style={{ x, y, rotate: rotation, transformOrigin: 'top center' }}
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
@@ -142,7 +196,7 @@ export function LanyardBadge({ theme }) {
                 <img
                   src={faceImage}
                   alt={`${PROFILE.name} portrait`}
-                  className="absolute inset-0 h-full w-full object-cover object-[center_45%] scale-[1.2]"
+                  className="absolute inset-0 h-full w-full object-cover object-[center_55%] scale-[1.2]"
                 />
                 {/* Holographic sheen */}
                 <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-transparent -translate-x-full hover:translate-x-full transition-transform duration-1000" />
