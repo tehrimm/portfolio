@@ -6,6 +6,22 @@ import {
   Zap,
   Compass,
 } from 'lucide-react';
+import hiFiAllergies from '../../projects/Hidden Pantry/hiFi_Allergies.png';
+import hiFiAccountSetup from '../../projects/Hidden Pantry/hiFi_accountSetup.png';
+import hiFiStartingUp from '../../projects/Hidden Pantry/hiFi_starting up.png';
+import hiFiAddingDirection from '../../projects/Hidden Pantry/hifi_addingDirection.png';
+import hiFiAddingRecipe from '../../projects/Hidden Pantry/hifi_addingrecipe.png';
+import hiFiNutritionistSubscription from '../../projects/Hidden Pantry/hifi_nutrionistSubscription.png';
+import hiFiIngredientScanning from '../../projects/Hidden Pantry/hifi_scanningingredeints.png';
+import hiFiFridgeIngredients from '../../projects/Hidden Pantry/hifi_whatsinthefridge.png';
+import loFiAllergies from '../../projects/Hidden Pantry/loFi_Allergies.png';
+import loFiAccountSetup from '../../projects/Hidden Pantry/loFi_accountSetup.png';
+import loFiStartingUp from '../../projects/Hidden Pantry/loFi_starting up.png';
+import loFiAddingDirection from '../../projects/Hidden Pantry/lofi_addingDirection.png';
+import loFiAddingRecipe from '../../projects/Hidden Pantry/lofi_addingrecipe.png';
+import loFiNutritionistSubscription from '../../projects/Hidden Pantry/lofi_nutrionistSubscription.png';
+import loFiIngredientScanning from '../../projects/Hidden Pantry/lofi_scanningingredeints.png';
+import loFiFridgeIngredients from '../../projects/Hidden Pantry/lofi_whatsinthefridge.png';
 
 export const PROJECT_CATEGORIES = [
   'All',
@@ -105,7 +121,56 @@ const HIDDEN_PANTRY = {
       desc: 'Verified profiles, tiered subscriptions, real-time chat, meal-plan sharing, and Stripe Connect payouts.',
     },
   ],
-  gallery: [],
+  gallery: [
+    {
+      label: 'Getting Started',
+      desc: 'A first look at the Hidden Pantry experience.',
+      hifi: hiFiStartingUp,
+      wireframe: loFiStartingUp,
+    },
+    {
+      label: 'Account Setup',
+      desc: 'Profile setup and personal preferences.',
+      hifi: hiFiAccountSetup,
+      wireframe: loFiAccountSetup,
+    },
+    {
+      label: 'Allergy Preferences',
+      desc: 'Choose ingredients and dietary restrictions to avoid.',
+      hifi: hiFiAllergies,
+      wireframe: loFiAllergies,
+    },
+    {
+      label: "What's in the Fridge?",
+      desc: 'Review ingredients for personalized recipe discovery.',
+      hifi: hiFiFridgeIngredients,
+      wireframe: loFiFridgeIngredients,
+    },
+    {
+      label: 'Ingredient Scanning',
+      desc: 'Scan ingredients and review detected items.',
+      hifi: hiFiIngredientScanning,
+      wireframe: loFiIngredientScanning,
+    },
+    {
+      label: 'Add a Recipe',
+      desc: 'Create and contribute a recipe to the collection.',
+      hifi: hiFiAddingRecipe,
+      wireframe: loFiAddingRecipe,
+    },
+    {
+      label: 'Cooking Directions',
+      desc: 'Follow recipe instructions one step at a time.',
+      hifi: hiFiAddingDirection,
+      wireframe: loFiAddingDirection,
+    },
+    {
+      label: 'Nutritionist Subscription',
+      desc: 'Explore nutritionist plans and services.',
+      hifi: hiFiNutritionistSubscription,
+      wireframe: loFiNutritionistSubscription,
+    },
+  ],
   process: [
     {
       stage: 'Research',
@@ -167,7 +232,7 @@ const HIDDEN_PANTRY = {
     playStore:
       'https://play.google.com/store/apps/details?id=com.hiddenpantry',
     status:
-      'The web app and Play Store build are currently unavailable because required Firebase services are paused.',
+      'The Play Store build are currently unavailable because required Firebase services are paused.',
   },
 };
 

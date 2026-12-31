@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { LineSidebar } from '../components/projects/LineSidebar';
 import { ProcessStepper } from '../components/projects/ProcessStepper';
+import { TiltedGalleryCard } from '../components/projects/TiltedGalleryCard';
 import { PROJECTS, CASE_STUDY_SECTIONS } from '../data/projects';
 
 export function ProjectDetailPage({
@@ -221,17 +222,24 @@ export function ProjectDetailPage({
               <h2 className="font-display text-2xl font-bold text-white mb-5">
                 Showcase Gallery
               </h2>
-              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {activeProject.gallery.map((item, i) => (
-                  <div
-                    key={i}
-                    className={`rounded-2xl border border-white/10 bg-gradient-to-br ${item.accent} p-5 h-44 flex flex-col justify-end`}
-                  >
-                    <p className="font-display font-semibold text-white">
-                      {item.label}
-                    </p>
-                    <p className="text-xs text-white/75">{item.desc}</p>
-                  </div>
+              <p className="text-sm text-zinc-400 mb-5">
+                Hover to tilt; click or tap a card to switch between the hi-fi screen and its lo-fi wireframe.
+              </p>
+              <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-x-5 gap-y-8">
+                {activeProject.gallery.map((item) => (
+                  item.hifi && item.wireframe ? (
+                    <TiltedGalleryCard key={item.label} item={item} />
+                  ) : (
+                    <div
+                      key={item.label}
+                      className={`rounded-2xl border border-white/10 bg-gradient-to-br ${item.accent} p-5 h-44 flex flex-col justify-end`}
+                    >
+                      <p className="font-display font-semibold text-white">
+                        {item.label}
+                      </p>
+                      <p className="text-xs text-white/75">{item.desc}</p>
+                    </div>
+                  )
                 ))}
               </div>
             </section>
