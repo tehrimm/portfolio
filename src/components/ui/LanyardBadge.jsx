@@ -7,6 +7,7 @@ import faceImage from '../../../face.jpeg';
 
 export function LanyardBadge({ theme }) {
   const cardRef = useRef(null);
+  const dragRef = useRef(null);
   const x = useMotionValue(0);
   const y = useMotionValue(0);
   const [dragOffset, setDragOffset] = useState({ x: 0, y: 0 });
@@ -23,6 +24,38 @@ export function LanyardBadge({ theme }) {
 
   const handleMouseLeave = () => setTilt({ rx: 0, ry: 0 });
 
+  const handlePointerDown = (event) => {
+    x.stop();
+    y.stop();
+    dragRef.current = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
+      originX: x.get(),
+      originY: y.get(),
+    };
+    event.currentTarget.setPointerCapture(event.pointerId);
+  };
+
+  const handlePointerMove = (event) => {
+    const drag = dragRef.current;
+    if (!drag || drag.pointerId !== event.pointerId) return;
+
+    const nextX = Math.min(120, Math.max(-120, drag.originX + event.clientX - drag.startX));
+    const nextY = Math.min(120, Math.max(-80, drag.originY + event.clientY - drag.startY));
+    x.set(nextX);
+    y.set(nextY);
+    setDragOffset({ x: nextX, y: nextY });
+  };
+
+  const handlePointerUp = (event) => {
+    if (dragRef.current?.pointerId !== event.pointerId) return;
+    dragRef.current = null;
+    const syncStrap = () => setDragOffset({ x: x.get(), y: y.get() });
+    animate(x, 0, { type: 'spring', stiffness: 120, damping: 14, onUpdate: syncStrap });
+    animate(y, 0, { type: 'spring', stiffness: 120, damping: 14, onUpdate: syncStrap });
+  };
+
   return (
     <div className="relative flex w-[260px] flex-col items-center select-none pt-0 sm:w-[285px]">
       {/* Anchor ring */}
@@ -34,22 +67,22 @@ export function LanyardBadge({ theme }) {
         preserveAspectRatio="none"
         aria-hidden="true"
       >
-        <defs>
-          <linearGradient id={`lanyard-strap-${theme.id}`} x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor={theme.primary} />
-            <stop offset="60%" stopColor={theme.secondary} />
-            <stop offset="100%" stopColor="#18181b" />
-          </linearGradient>
-        </defs>
         <path d={strapPath} fill="none" stroke="#08070c" strokeWidth="32" opacity="0.85" />
         <path
           d={strapPath}
           fill="none"
-          stroke={`url(#lanyard-strap-${theme.id})`}
+          stroke={theme.primary}
           strokeWidth="26"
           strokeLinecap="round"
         />
-        <path d={strapPath} fill="none" stroke="white" strokeWidth="1" opacity="0.35" />
+        <path
+          d={strapPath}
+          fill="none"
+          stroke={theme.secondary}
+          strokeWidth="2"
+          strokeLinecap="round"
+          opacity="0.75"
+        />
       </svg>
 
       <div className="relative z-10 flex w-full flex-col items-center">
@@ -57,23 +90,11 @@ export function LanyardBadge({ theme }) {
 
         <motion.div
           className="flex touch-none flex-col items-center cursor-grab active:cursor-grabbing"
-          drag
-          dragMomentum={false}
-          dragElastic={0.18}
-          dragConstraints={{ left: -120, right: 120, top: -80, bottom: 120 }}
-          dragTransition={{ bounceStiffness: 220, bounceDamping: 20 }}
           style={{ x, y }}
-          onDrag={(_, info) => setDragOffset({ x: info.offset.x, y: info.offset.y })}
-          onUpdate={(latest) => {
-            setDragOffset({
-              x: Number(latest.x) || 0,
-              y: Number(latest.y) || 0,
-            });
-          }}
-          onDragEnd={() => {
-            animate(x, 0, { type: 'spring', stiffness: 120, damping: 14 });
-            animate(y, 0, { type: 'spring', stiffness: 120, damping: 14 });
-          }}
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={handlePointerUp}
+          onPointerCancel={handlePointerUp}
           role="group"
           aria-label="Drag the lanyard card"
         >
