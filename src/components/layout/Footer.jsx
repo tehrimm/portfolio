@@ -2,10 +2,10 @@ import { Github, Linkedin, Mail, ArrowUp } from 'lucide-react';
 import { TechText } from '../ui/TechText';
 import { PROFILE } from '../../data/profile';
 
-export function Footer({ theme }) {
+export function Footer({ theme, showTechText = true }) {
   return (
     <footer className="relative z-10 mt-16 border-t border-white/[0.08] bg-[#07070b]/80">
-      <TechText theme={theme} />
+      {showTechText && <TechText theme={theme} />}
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="text-center md:text-left">

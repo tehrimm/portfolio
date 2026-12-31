@@ -119,7 +119,9 @@ export default function App() {
       </main>
 
       {/* Footer with Scrolling Tech Text */}
-      <Footer theme={theme} />
+      {route !== 'contact' && (
+        <Footer theme={theme} showTechText={route !== 'about'} />
+      )}
 
       {/* Resume Preview Modal */}
       <ResumeModal

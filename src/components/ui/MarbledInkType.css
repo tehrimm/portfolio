@@ -7,6 +7,10 @@
   touch-action: pan-y;
 }
 
+.marbled-ink-type--cta {
+  width: min(100%, 560px);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .marbled-ink-type {
     cursor: default;

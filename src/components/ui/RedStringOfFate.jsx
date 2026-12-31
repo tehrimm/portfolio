@@ -2,16 +2,16 @@ const MOBILE_THREAD =
   'M 212 852 C 320 880 450 810 520 760 C 650 690 770 720 800 590 C 820 470 900 410 930 330 C 950 260 1000 230 1026 160';
 
 const MOBILE_HOME_PAGE_THREAD =
-  'M 212 826 C 320 850 450 790 520 740 C 650 690 770 720 800 590 C 820 470 900 410 930 330 C 950 260 970 170 988 70';
+  'M 212 826 C 320 850 450 790 520 740 C 650 690 770 720 800 590 C 820 470 900 410 930 330 C 950 260 970 170 1006 100';
 
 const MOBILE_HOME_PAGE_THREAD_BACK =
-  'M 198 824 C 205 831 215 833 223 827 M 978 66 C 985 73 995 75 1002 70';
+  'M 198 824 C 205 831 215 833 223 827 M 996 96 C 1003 103 1013 105 1020 100';
 
 const HOME_THREAD =
-  'M 252 721 C 308 737 325 705 389 699 C 451 693 478 739 543 716 C 606 694 622 642 680 628 C 739 614 773 669 833 650 C 892 632 902 576 951 553 C 1000 530 1038 558 1073 515 C 1105 475 1088 402 1118 340 C 1141 294 1150 228 1173 169';
+  'M 252 721 C 308 737 325 705 389 699 C 451 693 478 739 543 716 C 606 694 622 642 680 628 C 739 614 773 669 833 650 C 892 632 902 576 951 553 C 1000 530 1038 558 1073 515 C 1105 475 1088 402 1118 340 C 1141 294 1170 260 1198 251';
 
 const HOME_THREAD_BACK =
-  'M 235 719 C 245 726 256 729 268 725 M 1164 165 C 1173 171 1181 174 1189 169';
+  'M 235 719 C 245 726 256 729 268 725 M 1189 247 C 1198 253 1206 256 1214 251';
 
 const CONTACT_HOME_THREAD =
   'M 162 776 C 218 792 325 705 389 699 C 451 693 478 739 543 716 C 606 694 622 642 680 628 C 739 614 773 669 833 650 C 892 632 902 576 951 553 C 1000 530 1038 558 1073 515 C 1105 475 1088 402 1118 340 C 1141 294 1170 260 1198 251';
@@ -241,7 +241,7 @@ function HomeString({ contact = false }) {
         <HomeHand
           className="right-[1.5%] top-[1.5%] h-[41.1%] w-[26%]"
           flip
-          pointDownLeft={contact}
+          pointDownLeft
         />
       </div>
       <svg
@@ -259,9 +259,7 @@ function HomeString({ contact = false }) {
                 ? contact
                   ? 'translate(-68 41)'
                   : 'translate(22 -14)'
-                : contact
-                ? 'translate(3 96)'
-                : 'translate(-22 14)'
+                : 'translate(3 96)'
             }
           >
             <path
@@ -344,7 +342,11 @@ function MobileHomeString() {
         className="pointer-events-none absolute inset-0 z-20"
       >
         <HomeHand className="bottom-[2%] left-[2%] h-[15%] w-[24%]" />
-        <HomeHand className="right-[2%] top-[1.5%] h-[15%] w-[24%]" flip />
+        <HomeHand
+          className="right-[2%] top-[1.5%] h-[15%] w-[24%]"
+          flip
+          pointDownLeft
+        />
       </div>
       <svg
         aria-hidden="true"
@@ -357,7 +359,7 @@ function MobileHomeString() {
           <g
             key={index}
             transform={
-              index % 2 === 0 ? 'translate(144 392)' : 'translate(-142 -65)'
+              index % 2 === 0 ? 'translate(144 392)' : 'translate(-124 -35)'
             }
           >
             <path

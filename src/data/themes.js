@@ -47,6 +47,30 @@ export const THEMES = {
     wave3: '#f43f5e',
     swatch: 'linear-gradient(135deg, #f59e0b, #fbbf24, #fb7185)',
   },
+  forest: {
+    id: 'forest',
+    name: 'Forest / Emerald',
+    primary: '#059669',
+    secondary: '#34d399',
+    accent: '#a3e635',
+    glow: 'rgba(5, 150, 105, 0.35)',
+    wave1: '#064e3b',
+    wave2: '#059669',
+    wave3: '#84cc16',
+    swatch: 'linear-gradient(135deg, #059669, #34d399, #a3e635)',
+  },
+  sunset: {
+    id: 'sunset',
+    name: 'Sunset / Tangerine',
+    primary: '#ea580c',
+    secondary: '#fb923c',
+    accent: '#f472b6',
+    glow: 'rgba(234, 88, 12, 0.35)',
+    wave1: '#7c2d12',
+    wave2: '#ea580c',
+    wave3: '#be185d',
+    swatch: 'linear-gradient(135deg, #ea580c, #fb923c, #f472b6)',
+  },
 };
 
 export const DEFAULT_THEME_KEY = 'violet';

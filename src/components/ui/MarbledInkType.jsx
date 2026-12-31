@@ -1,9 +1,22 @@
 import { useRef } from 'react';
 import './MarbledInkType.css';
 
-export function MarbledInkType({ children, theme }) {
+export function MarbledInkType({
+  children,
+  theme,
+  lines = [children],
+  fontSize = 92,
+  viewBoxHeight = 144,
+  className = '',
+}) {
   const turbulenceRef = useRef(null);
   const displacementRef = useRef(null);
+  const lineGap = fontSize * 1.1;
+  const contentHeight = fontSize + lineGap * (lines.length - 1);
+  const firstLineY =
+    lines.length === 1
+      ? viewBoxHeight * 0.75
+      : (viewBoxHeight - contentHeight) / 2 + fontSize * 0.82;
 
   const stir = (event) => {
     const bounds = event.currentTarget.getBoundingClientRect();
@@ -25,12 +38,12 @@ export function MarbledInkType({ children, theme }) {
 
   return (
     <>
-      <span className="sr-only">{children}</span>
+      <span className="sr-only">{lines.join(' ')}</span>
       <svg
         aria-hidden="true"
         focusable="false"
-        className="marbled-ink-type"
-        viewBox="0 0 720 144"
+        className={`marbled-ink-type ${className}`}
+        viewBox={`0 0 720 ${viewBoxHeight}`}
         onPointerMove={stir}
         onPointerLeave={settle}
       >
@@ -61,26 +74,29 @@ export function MarbledInkType({ children, theme }) {
             />
           </filter>
           <mask id="contact-marble-letter-mask" maskUnits="userSpaceOnUse">
-            <rect width="720" height="144" fill="black" />
+            <rect width="720" height={viewBoxHeight} fill="black" />
             <text
               x="360"
-              y="108"
               fill="white"
               fontFamily="Space Grotesk, sans-serif"
-              fontSize="92"
+              fontSize={fontSize}
               fontWeight="800"
               letterSpacing="-4"
               textAnchor="middle"
             >
-              {children}
+              {lines.map((line, index) => (
+                <tspan key={`${line}-${index}`} x="360" y={firstLineY + index * lineGap}>
+                  {line}
+                </tspan>
+              ))}
             </text>
           </mask>
         </defs>
         <g filter="url(#contact-marble-flow)" mask="url(#contact-marble-letter-mask)">
-          <rect width="720" height="144" fill="#f8f7ff" />
+          <rect width="720" height={viewBoxHeight} fill="#f8f7ff" />
           <rect
             width="720"
-            height="144"
+            height={viewBoxHeight}
             fill={theme.secondary}
             fillOpacity="0.16"
           />
@@ -129,18 +145,21 @@ export function MarbledInkType({ children, theme }) {
         </g>
         <text
           x="360"
-          y="108"
           fill="none"
           stroke={theme.secondary}
           strokeOpacity="0.7"
           strokeWidth="1.2"
           fontFamily="Space Grotesk, sans-serif"
-          fontSize="92"
+          fontSize={fontSize}
           fontWeight="800"
           letterSpacing="-4"
           textAnchor="middle"
         >
-          {children}
+          {lines.map((line, index) => (
+            <tspan key={`${line}-${index}`} x="360" y={firstLineY + index * lineGap}>
+              {line}
+            </tspan>
+          ))}
         </text>
       </svg>
     </>

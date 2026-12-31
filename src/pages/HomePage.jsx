@@ -15,6 +15,7 @@ import { FlexCarousel } from '../components/projects/FlexCarousel';
 import { ProjectCard } from '../components/projects/ProjectCard';
 import { RedStringOfFate } from '../components/ui/RedStringOfFate';
 import { FoldSend } from '../components/ui/FoldSend';
+import { MarbledInkType } from '../components/ui/MarbledInkType';
 import { PROJECTS, PROJECT_CATEGORIES } from '../data/projects';
 import { PROFILE, SKILLS } from '../data/profile';
 
@@ -358,7 +359,13 @@ export function HomePage({
             
             </span>
             <h2 className="font-display text-3xl sm:text-5xl font-bold text-white mb-4">
-              Let&apos;s build something memorable together.
+              <MarbledInkType
+                theme={theme}
+                lines={["Let's build something", 'memorable together.']}
+                fontSize={68}
+                viewBoxHeight={168}
+                className="marbled-ink-type--cta block mx-auto"
+              />
             </h2>
             <p className="text-sm sm:text-base text-zinc-400 max-w-xl mx-auto mb-8">
               Open to software engineering roles, UI/UX design collaborations, and creative digital projects.

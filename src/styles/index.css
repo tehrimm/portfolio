@@ -620,13 +620,7 @@ a.border-glow:focus-visible::before,
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ridge-layer,
-  .ridge-lightning {
+  .ridge-layer {
     animation: none !important;
-  }
-
-  .ridge-lightning {
-    opacity: 0.34;
-    filter: none;
   }
 }
