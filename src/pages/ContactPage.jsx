@@ -76,7 +76,7 @@ export function ContactPage({ copiedEmail, onCopyEmail, theme }) {
                   href={PROFILE.github}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-white/10 bg-white/[0.04] hover:bg-white/[0.1] text-sm text-white"
+                  className="border-glow inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-white/10 bg-white/[0.04] hover:bg-white/[0.1] text-sm text-white"
                 >
                   <Github className="w-4 h-4" /> GitHub
                 </a>
@@ -84,7 +84,7 @@ export function ContactPage({ copiedEmail, onCopyEmail, theme }) {
                   href={PROFILE.linkedin}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-white/10 bg-white/[0.04] hover:bg-white/[0.1] text-sm text-white"
+                  className="border-glow inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-white/10 bg-white/[0.04] hover:bg-white/[0.1] text-sm text-white"
                 >
                   <Linkedin className="w-4 h-4" /> LinkedIn
                 </a>

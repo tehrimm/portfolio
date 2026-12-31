@@ -2224,7 +2224,7 @@ export default function App() {
                   </div>
                   <div>
                     <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 mb-1">Location</p>
-                    <p className="text-zinc-200 text-sm">Islamabad, Pakistan · Air University</p>
+                    <p className="text-zinc-200 text-sm">Islamabad, Pakistan</p>
                   </div>
                   <div>
                     <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 mb-3">Socials</p>

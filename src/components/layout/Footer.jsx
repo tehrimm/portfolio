@@ -24,7 +24,7 @@ export function Footer({ theme }) {
             href={PROFILE.github}
             target="_blank"
             rel="noreferrer"
-            className="w-9 h-9 rounded-full border border-white/10 bg-white/[0.04] hover:bg-white/[0.12] flex items-center justify-center text-zinc-300 hover:text-white transition-colors"
+            className="border-glow w-9 h-9 rounded-full border border-white/10 bg-white/[0.04] hover:bg-white/[0.12] flex items-center justify-center text-zinc-300 hover:text-white transition-colors"
             aria-label="GitHub"
           >
             <Github className="w-4 h-4" />
@@ -33,14 +33,14 @@ export function Footer({ theme }) {
             href={PROFILE.linkedin}
             target="_blank"
             rel="noreferrer"
-            className="w-9 h-9 rounded-full border border-white/10 bg-white/[0.04] hover:bg-white/[0.12] flex items-center justify-center text-zinc-300 hover:text-white transition-colors"
+            className="border-glow w-9 h-9 rounded-full border border-white/10 bg-white/[0.04] hover:bg-white/[0.12] flex items-center justify-center text-zinc-300 hover:text-white transition-colors"
             aria-label="LinkedIn"
           >
             <Linkedin className="w-4 h-4" />
           </a>
           <a
             href={`mailto:${PROFILE.email}`}
-            className="w-9 h-9 rounded-full border border-white/10 bg-white/[0.04] hover:bg-white/[0.12] flex items-center justify-center text-zinc-300 hover:text-white transition-colors"
+            className="border-glow w-9 h-9 rounded-full border border-white/10 bg-white/[0.04] hover:bg-white/[0.12] flex items-center justify-center text-zinc-300 hover:text-white transition-colors"
             aria-label="Email"
           >
             <Mail className="w-4 h-4" />

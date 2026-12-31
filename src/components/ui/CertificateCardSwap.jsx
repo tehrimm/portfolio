@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion, useInView, useReducedMotion } from 'framer-motion';
 
 const VISIBLE_CARDS = 4;
 const SWAP_DELAY = 5000;
@@ -21,6 +21,8 @@ export function CertificateCardSwap({ certificates, theme }) {
   const [paused, setPaused] = useState(false);
   const orderRef = useRef(order);
   const outgoingRef = useRef(outgoing);
+  const stackRef = useRef(null);
+  const inView = useInView(stackRef, { amount: 0.15 });
   const reduceMotion = useReducedMotion();
 
   orderRef.current = order;
@@ -45,10 +47,10 @@ export function CertificateCardSwap({ certificates, theme }) {
   }, []);
 
   useEffect(() => {
-    if (paused || outgoing || certificates.length < 2) return undefined;
+    if (paused || outgoing || !inView || certificates.length < 2) return undefined;
     const timer = window.setTimeout(() => beginSwap(1), SWAP_DELAY);
     return () => window.clearTimeout(timer);
-  }, [beginSwap, certificates.length, outgoing, paused, reduceMotion, order]);
+  }, [beginSwap, certificates.length, inView, outgoing, order, paused, reduceMotion]);
 
   const visible = order.slice(0, VISIBLE_CARDS + (outgoing ? 1 : 0));
   const current = order[0];
@@ -58,6 +60,7 @@ export function CertificateCardSwap({ certificates, theme }) {
 
   return (
     <section
+      ref={stackRef}
       className="space-y-5"
       aria-label="Certificates"
       onMouseEnter={() => setPaused(true)}
@@ -178,7 +181,7 @@ export function CertificateCardSwap({ certificates, theme }) {
                       href={`/certificates/${encodeURI(certificate.file)}`}
                       target="_blank"
                       rel="noreferrer"
-                      className="mt-3 inline-flex items-center gap-2 rounded-xl border border-white/20 bg-[#09080f]/75 px-3.5 py-2 text-xs font-medium text-white backdrop-blur-md transition-colors hover:bg-[#09080f]"
+                      className="border-glow mt-3 inline-flex items-center gap-2 rounded-xl border border-white/20 bg-[#09080f]/75 px-3.5 py-2 text-xs font-medium text-white backdrop-blur-md transition-colors hover:bg-[#09080f]"
                       onPointerDown={(event) => event.stopPropagation()}
                     >
                       View certificate <ArrowUpRight className="h-3.5 w-3.5" />

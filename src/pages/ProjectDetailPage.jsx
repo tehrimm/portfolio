@@ -282,7 +282,7 @@ export function ProjectDetailPage({
                   href={activeProject.resources.live}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium text-white"
+                  className="border-glow inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium text-white"
                   style={{ backgroundColor: theme.primary }}
                 >
                   <ExternalLink className="w-4 h-4" /> View Live Project
@@ -293,7 +293,7 @@ export function ProjectDetailPage({
                   href={activeProject.resources.source}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium text-white border border-white/15 bg-white/[0.04] hover:bg-white/[0.1]"
+                  className="border-glow inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium text-white border border-white/15 bg-white/[0.04] hover:bg-white/[0.1]"
                 >
                   <Code2 className="w-4 h-4" /> View Source Code
                 </a>

@@ -4,6 +4,7 @@ import { PROFILE } from './data/profile';
 import { useHashRoute } from './hooks/useHashRoute';
 import { GradientWaveBackground } from './components/background/GradientWaveBackground';
 import { InvertedCursor } from './components/background/InvertedCursor';
+import { BorderGlowEffect } from './components/ui/BorderGlowEffect';
 import { Header } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
 import { ResumeModal } from './components/layout/ResumeModal';
@@ -63,6 +64,7 @@ export default function App() {
       {/* Global Background & Inverted Cursor */}
       <GradientWaveBackground theme={theme} />
       <InvertedCursor />
+      <BorderGlowEffect />
 
       {/* Sticky Minimal Navigation Header */}
       <Header
