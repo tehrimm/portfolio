@@ -148,7 +148,7 @@ export function ProjectDetailPage({
             <>
               <img
                 src={activeProject.image}
-                alt={`${activeProject.title} mobile app interface showcase`}
+                alt={`${activeProject.title} project banner`}
                 className="absolute inset-0 h-full w-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/10" />

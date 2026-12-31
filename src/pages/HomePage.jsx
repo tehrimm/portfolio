@@ -145,9 +145,9 @@ export function HomePage({
               className="flex flex-wrap items-start gap-x-8 gap-y-4 max-w-md mx-auto lg:mx-0 pt-6 border-t border-white/10"
             >
               <div>
-                <p className="font-display text-2xl font-bold text-white">1</p>
+                <p className="font-display text-2xl font-bold text-white">3+</p>
                 <p className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
-                  Project Case Study
+                  Projects
                 </p>
               </div>
               <div>

@@ -33,8 +33,9 @@ export function ProjectsPage({ theme, onNavigate }) {
           Projects & Case Studies
         </h1>
         <p className="text-zinc-400">
-          Explore the Hidden Pantry case study and the Memories interactive web
-          experience. More projects will appear here as they are ready to share.
+          Explore the Hidden Pantry case study, the Memories interactive web
+          experience, and the portfolio itself. More projects will appear here
+          as they are ready to share.
         </p>
       </div>
 

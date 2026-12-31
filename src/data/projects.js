@@ -7,6 +7,7 @@ import {
   Compass,
 } from 'lucide-react';
 import hiddenPantryBanner from '../../projects/Hidden Pantry/banner.jpg';
+import portfolioHomepageBanner from '../../projects/portfolio/portfolio banner.png';
 import memoriesBanner from '../../projects/photo Album/portfolio_banner.png';
 import memoriesChapterOne from '../../projects/photo Album/1.png';
 import memoriesChapterOneWireframe from '../../projects/photo Album/1 lofi.png';
@@ -418,33 +419,154 @@ const MEMORIES = {
   },
 };
 
+const PORTFOLIO_WEBSITE = {
+  id: 'portfolio-website',
+  title: 'Portfolio Website',
+  category: 'UI/UX',
+  year: 'Personal Project',
+  featured: true,
+  badge: 'Designed & Built',
+  tagline:
+    'A responsive portfolio that brings selected work, case studies, and a distinctive visual identity together.',
+  heroGradient: 'from-violet-600/40 via-fuchsia-500/25 to-cyan-400/30',
+  image: portfolioHomepageBanner,
+  icon: Layout,
+  intro:
+    'A personal portfolio designed and built to present software engineering and UI/UX work through a cohesive, interactive experience. It combines a custom visual system with responsive project case studies, profile details, and direct contact options.',
+  overview:
+    'The site pairs a dark, atmospheric interface with animated ridge backgrounds, customizable accent palettes, and a responsive layout. A hash-based router keeps project and profile views shareable on GitHub Pages, while reusable project components present case studies, galleries, and resources.',
+  problem:
+    'A conventional resume or static portfolio can make it difficult to communicate both engineering depth and visual craft. The site needed to make projects easy to explore, provide enough context for each case study, and remain usable across screen sizes without losing its distinctive visual character.',
+  objectives: [
+    'Present projects and case studies in a clear, browsable portfolio.',
+    'Create a consistent visual identity with customizable colors and interactive details.',
+    'Keep navigation, content, and project galleries responsive across desktop and mobile.',
+    'Deploy the static site to GitHub Pages with shareable routes and reliable asset paths.',
+  ],
+  role:
+    'Designed and developed the portfolio end to end, from its visual system and page layouts to reusable React components and GitHub Pages deployment. Built the responsive project archive and case-study views, custom animated backgrounds and marble text treatment, theme selection, interactive project cards and galleries, profile sections, and contact and resume experiences.',
+  stack: [
+    'React 18',
+    'JavaScript (ES6+)',
+    'Vite',
+    'Tailwind CSS',
+    'CSS Animations',
+    'Lucide React',
+    'Hash-based Routing',
+    'GitHub Pages',
+  ],
+  features: [
+    {
+      title: 'Custom Visual System',
+      desc: 'A dark interface with animated ridge backgrounds, marble text, glass-like surfaces, and six selectable accent palettes.',
+    },
+    {
+      title: 'Project Archive & Case Studies',
+      desc: 'Searchable and filterable project cards lead to detailed write-ups with objectives, technology stacks, features, process, challenges, lessons, and resources.',
+    },
+    {
+      title: 'Interactive Project Galleries',
+      desc: 'Tilted cards with glare and animated flips let visitors compare high-fidelity designs with wireframes, with landscape and portrait layouts.',
+    },
+    {
+      title: 'Responsive Profile Experiences',
+      desc: 'Home, About, and Experience views combine concise profile details, interactive elements, and responsive navigation.',
+    },
+    {
+      title: 'Contact & Resume',
+      desc: 'Visitors can open a prefilled Gmail draft, copy the contact email, or view a resume preview without leaving the portfolio flow.',
+    },
+  ],
+  gallery: [],
+  process: [
+    {
+      stage: 'Research',
+      title: 'Portfolio content and navigation',
+      duration: '',
+      details:
+        'Identified the project and profile information visitors need, then organized the site around a home view, project archive, detailed case studies, and supporting profile pages.',
+    },
+    {
+      stage: 'Design',
+      title: 'Atmospheric visual identity',
+      duration: '',
+      details:
+        'Established the dark visual foundation, accent palettes, typography, background treatment, component styling, and responsive page structure.',
+    },
+    {
+      stage: 'Development',
+      title: 'Reusable React experiences',
+      duration: '',
+      details:
+        'Built shared layout and project components, hash-based navigation, theme selection, interactive case-study galleries, contact flows, and resume preview.',
+    },
+    {
+      stage: 'Testing',
+      title: 'Responsive behavior and deployment',
+      duration: '',
+      details:
+        'Checked key page layouts and interactions at desktop and mobile sizes, then verified production builds and GitHub Pages-compatible asset paths.',
+    },
+  ],
+  challenges: [
+    {
+      challenge:
+        'A strong visual atmosphere could compete with readable project content.',
+      solution:
+        'Used layered surfaces, restrained borders, clear type hierarchy, and responsive spacing to keep content legible over the animated background.',
+    },
+    {
+      challenge:
+        'Project content and gallery needs vary between mobile apps and web experiences.',
+      solution:
+        'Used reusable case-study sections with optional galleries and configurable portrait or landscape gallery cards.',
+    },
+    {
+      challenge:
+        'Static hosting under a repository path can break hard-coded asset URLs.',
+      solution:
+        'Bundled project images through Vite imports so production asset URLs work with the GitHub Pages base path.',
+    },
+  ],
+  lessons: [
+    'Reusable case-study sections make it easier to add projects without forcing every project into the same gallery format.',
+    'Strong visual effects work best when paired with clear content hierarchy and responsive spacing.',
+    'Production asset paths should be tested against the actual static-hosting base path.',
+  ],
+  resources: {
+    live: 'https://tehrimm.github.io/portfolio/',
+    source: 'https://github.com/tehrimm/portfolio',
+    documentation: 'https://github.com/tehrimm/portfolio#readme',
+  },
+};
+
 const PLACEHOLDER_PROJECTS = [
   {
-    id: 'lorem-project-03',
+    id: 'lorem-project-04',
     category: 'Full-Stack',
     icon: Layers,
     heroGradient: 'from-teal-500/40 via-cyan-600/30 to-blue-600/40',
   },
   {
-    id: 'lorem-project-04',
+    id: 'lorem-project-05',
     category: 'Game Dev',
     icon: Gamepad2,
     heroGradient: 'from-rose-600/40 via-orange-500/30 to-amber-500/40',
   },
   {
-    id: 'lorem-project-05',
+    id: 'lorem-project-06',
     category: 'UI/UX',
     icon: Layout,
     heroGradient: 'from-indigo-600/40 via-purple-600/30 to-pink-500/40',
   },
   {
-    id: 'lorem-project-06',
+    id: 'lorem-project-07',
     category: 'UI/UX',
     icon: Zap,
     heroGradient: 'from-cyan-500/40 via-blue-600/30 to-indigo-600/40',
   },
   {
-    id: 'lorem-project-07',
+    id: 'lorem-project-08',
     category: 'Mobile & AI',
     icon: Compass,
     heroGradient: 'from-emerald-500/40 via-teal-500/30 to-sky-500/40',
@@ -454,14 +576,15 @@ const PLACEHOLDER_PROJECTS = [
 export const PROJECTS = [
   HIDDEN_PANTRY,
   MEMORIES,
+  PORTFOLIO_WEBSITE,
   ...PLACEHOLDER_PROJECTS.map((project, index) => {
-    const projectNumber = String(index + 3).padStart(2, '0');
+    const projectNumber = String(index + 4).padStart(2, '0');
 
     return {
       ...project,
       title: `Lorem Ipsum ${projectNumber}`,
       year: 'Coming soon',
-      featured: index < 2,
+      featured: index < 1,
       badge: null,
       tagline: LOREM_SHORT,
       intro: LOREM_LONG,

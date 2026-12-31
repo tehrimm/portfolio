@@ -253,29 +253,35 @@
 .tilted-gallery-card__sheen {
   position: absolute;
   z-index: 2;
-  inset: -35% -70%;
-  background: linear-gradient(
-    112deg,
-    transparent 43%,
-    rgba(255, 255, 255, 0.12) 48%,
-    rgba(255, 255, 255, 0.42) 51%,
-    rgba(255, 255, 255, 0.08) 54%,
-    transparent 60%
-  );
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse at 18% 0%,
+      rgba(255, 255, 255, 0.2),
+      transparent 58%
+    ),
+    radial-gradient(
+      ellipse at 82% 100%,
+      rgba(255, 255, 255, 0.1),
+      transparent 55%
+    ),
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.11),
+      rgba(255, 255, 255, 0.02) 52%,
+      rgba(255, 255, 255, 0.08)
+    );
+  border-radius: inherit;
   mix-blend-mode: screen;
-  opacity: 0;
+  opacity: 0.24;
   pointer-events: none;
-  transform: translateX(-45%) rotate(9deg);
-  transition:
-    opacity 220ms ease,
-    transform 780ms cubic-bezier(0.2, 0.72, 0.18, 1);
+  transition: opacity 240ms ease;
 }
 
 .tilted-gallery-card:hover .tilted-gallery-card__sheen,
 .tilted-gallery-card:focus-visible .tilted-gallery-card__sheen,
 .tilted-gallery-card--flipped .tilted-gallery-card__sheen {
-  opacity: 0.85;
-  transform: translateX(45%) rotate(9deg);
+  opacity: 0.48;
 }
 
 .tilted-gallery-card__flip-hint {
