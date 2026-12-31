@@ -1,8 +1,9 @@
 import { useState } from 'react';
 
-export function TiltedGalleryCard({ item }) {
+export function TiltedGalleryCard({ item, orientation = 'portrait' }) {
   const [flipped, setFlipped] = useState(false);
   const [tilt, setTilt] = useState({ x: 0, y: 0, pointerX: 50, pointerY: 50 });
+  const isLandscape = orientation === 'landscape';
 
   const handlePointerMove = (event) => {
     if (event.pointerType === 'touch') return;
@@ -24,10 +25,13 @@ export function TiltedGalleryCard({ item }) {
   };
 
   return (
-    <article className="tilted-gallery-item" role="listitem">
+    <article
+      className={`tilted-gallery-item${isLandscape ? ' tilted-gallery-item--landscape' : ''}`}
+      role="listitem"
+    >
       <button
         type="button"
-        className={`tilted-gallery-card${flipped ? ' tilted-gallery-card--flipped' : ''}`}
+        className={`tilted-gallery-card${isLandscape ? ' tilted-gallery-card--landscape' : ''}${flipped ? ' tilted-gallery-card--flipped' : ''}`}
         style={{
           '--card-tilt-x': `${tilt.x}deg`,
           '--card-tilt-y': `${tilt.y}deg`,

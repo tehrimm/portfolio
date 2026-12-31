@@ -6,6 +6,20 @@ import {
   Zap,
   Compass,
 } from 'lucide-react';
+import hiddenPantryBanner from '../../projects/Hidden Pantry/banner.jpg';
+import memoriesBanner from '../../projects/photo Album/portfolio_banner.png';
+import memoriesChapterOne from '../../projects/photo Album/1.png';
+import memoriesChapterOneWireframe from '../../projects/photo Album/1 lofi.png';
+import memoriesChapterTwo from '../../projects/photo Album/2.png';
+import memoriesChapterTwoWireframe from '../../projects/photo Album/2 lofi.png';
+import memoriesChapterThree from '../../projects/photo Album/3.png';
+import memoriesChapterThreeWireframe from '../../projects/photo Album/3 lofi.png';
+import memoriesChapterFour from '../../projects/photo Album/4.png';
+import memoriesChapterFourWireframe from '../../projects/photo Album/4 lofi.png';
+import memoriesChapterFive from '../../projects/photo Album/5.png';
+import memoriesChapterFiveWireframe from '../../projects/photo Album/5 lofi.png';
+import memoriesChapterSix from '../../projects/photo Album/6.png';
+import memoriesChapterSixWireframe from '../../projects/photo Album/6 lofi.png';
 import hiFiAllergies from '../../projects/Hidden Pantry/hiFi_Allergies.png';
 import hiFiAccountSetup from '../../projects/Hidden Pantry/hiFi_accountSetup.png';
 import hiFiStartingUp from '../../projects/Hidden Pantry/hiFi_starting up.png';
@@ -58,7 +72,7 @@ const HIDDEN_PANTRY = {
   tagline:
     'An ingredient-aware cooking companion for personalized, allergy-conscious meals.',
   heroGradient: 'from-orange-700/40 via-rose-700/25 to-amber-500/30',
-  image: '/projects/hidden-pantry-banner.jpg',
+  image: hiddenPantryBanner,
   icon: Smartphone,
   intro:
     'Hidden Pantry is a cross-platform cooking app that helps people turn ingredients they already have into meals that fit their needs. It combines camera-based ingredient recognition and manual pantry editing with personalized recipe discovery, guided cooking, offline access, community features, and nutritionist services.',
@@ -236,33 +250,201 @@ const HIDDEN_PANTRY = {
   },
 };
 
+const MEMORIES = {
+  id: 'memories',
+  title: 'Memories',
+  category: 'UI/UX',
+  year: 'Personal Project',
+  featured: true,
+  badge: 'Interactive Web Experience',
+  tagline:
+    'An interactive, audio-led storybook that turns personal memories into a playful browser journey.',
+  heroGradient: 'from-rose-300/40 via-pink-200/30 to-amber-200/40',
+  image: memoriesBanner,
+  icon: Layout,
+  galleryOrientation: 'landscape',
+  intro:
+    'Memories turns a personal story into an interactive browser journey, combining a playful opening, synchronized audio, and a horizontal sequence of themed chapters. Built as a lightweight static site, it supports desktop and mobile interactions without a heavy framework.',
+  overview:
+    'The experience starts with an interactive gatekeeper and candle-blowing sequence, then leads into a horizontal story timeline. Visitors follow a bee along an SVG flight path through themed chapters, with a persistent vinyl player keeping the audio atmosphere connected across the journey.',
+  problem:
+    'Standard digital cards and static photo albums can feel impersonal and passive when sharing meaningful milestones or gifts. Existing web templates rarely combine playful interactive gating, synchronized audio storytelling, and smooth horizontal visual progression that works reliably across desktop and mobile touchscreens.',
+  objectives: [
+    'Create a playful opening experience with an evasive “No” button and interactive candle-blowing sequence.',
+    'Guide visitors through themed story chapters along an organic, scroll-synchronized SVG flight path.',
+    'Maintain an emotional atmosphere with a persistent vinyl player that coordinates with in-chapter media.',
+    'Support desktop mice, keyboards, and mobile touch devices without relying on heavy frameworks.',
+  ],
+  role:
+    'Designed and built the two-stage web experience: an interactive index.html landing gatekeeper and a journey.html horizontal story timeline. Implemented Web Audio API microphone blow detection with 60Hz–600Hz frequency-band filtering, sustained-blow debouncing, and click-to-extinguish fallback. Built the scroll-driven SVG bee path with getPointAtLength, strokeDashoffset progress tracking, and requestAnimationFrame polling. Engineered the persistent vinyl player with sessionStorage track state, a collapsible mobile mini-player, and pause/resume coordination around video playback. Also handled responsive layouts, animations, themed chapter cards, and media optimization for GitHub Pages.',
+  stack: [
+    'HTML5',
+    'CSS3',
+    'Vanilla JavaScript (ES6+)',
+    'Web Audio API',
+    'SVG Path Geometry',
+    'HTML5 Audio & Video',
+    'sessionStorage',
+    'Sharp',
+    'Node.js',
+    'live-server',
+    'GitHub Pages',
+  ],
+  features: [
+    {
+      title: 'Playful Gatekeeper & Candle Blowing',
+      desc: 'An evasive “No” button with a dodge counter and auto-accept threshold, confetti, elapsed/countdown timer, and microphone-driven candle blowing with click fallback.',
+    },
+    {
+      title: 'Scroll-Driven Bee Trail',
+      desc: 'An animated SVG bumblebee follows a curved flight path with progressive trail coloring, chapter indicators, and mouse wheel, drag, touch, and keyboard navigation.',
+    },
+    {
+      title: 'Turntable & Vinyl Audio Player',
+      desc: 'Rotating vinyl and tonearm animations with playback controls, sessionStorage track persistence, a mobile mini-player, and coordinated pause/resume around video playback.',
+    },
+    {
+      title: 'Themed Story Chapters',
+      desc: 'Six chapters include an egg-cracking reveal, a video modal, themed Polaroid frames and a five-slide photo carousel, then a celebration countdown and letter overlay.',
+    },
+    {
+      title: 'Whimsical Pastel Design',
+      desc: 'Floating ambient orbs, drifting SVG clouds, twinkling stars, and Polaroid frames with washi tape accents, using Pacifico, Nunito, and Caveat type.',
+    },
+  ],
+  gallery: [
+    {
+      label: 'Chapter 1 · The Reveal',
+      desc: 'Interactive egg-cracking chapter design.',
+      hifi: memoriesChapterOne,
+      wireframe: memoriesChapterOneWireframe,
+    },
+    {
+      label: 'Chapter 2 · Video',
+      desc: 'Video chapter and modal experience.',
+      hifi: memoriesChapterTwo,
+      wireframe: memoriesChapterTwoWireframe,
+    },
+    {
+      label: 'Chapter 3 · Polaroids',
+      desc: 'A themed story chapter with Polaroid styling.',
+      hifi: memoriesChapterThree,
+      wireframe: memoriesChapterThreeWireframe,
+    },
+    {
+      label: 'Chapter 4 · Photo Carousel',
+      desc: 'Interactive photo carousel chapter.',
+      hifi: memoriesChapterFour,
+      wireframe: memoriesChapterFourWireframe,
+    },
+    {
+      label: 'Chapter 5 · Story',
+      desc: 'A further chapter in the horizontal journey.',
+      hifi: memoriesChapterFive,
+      wireframe: memoriesChapterFiveWireframe,
+    },
+    {
+      label: 'Chapter 6 · Celebration',
+      desc: 'Celebration countdown and heartfelt letter overlay.',
+      hifi: memoriesChapterSix,
+      wireframe: memoriesChapterSixWireframe,
+    },
+  ],
+  process: [
+    {
+      stage: 'Research',
+      title: 'Interaction and browser constraints',
+      duration: '',
+      details:
+        'Explored interactive storytelling patterns, horizontal scroll mechanics, and browser autoplay and microphone permission constraints for static web apps.',
+    },
+    {
+      stage: 'Design',
+      title: 'Pastel story and journey planning',
+      duration: '',
+      details:
+        'Planned the two-page flow, pastel palette, SVG Bezier trail coordinates, and chapter stop positions across desktop and mobile viewports.',
+    },
+    {
+      stage: 'Development',
+      title: 'Interactive chapters and persistent audio',
+      duration: '',
+      details:
+        'Built modular HTML, CSS, and vanilla JavaScript, the SVG bee trail, custom chapter interactions, audio player states, and responsive mobile layouts.',
+    },
+    {
+      stage: 'Testing',
+      title: 'Cross-device behavior and performance',
+      duration: '',
+      details:
+        'Verified desktop and mobile behavior, tuning touch scrolling, requestAnimationFrame bee tracking, microphone calibration, and asset sizes for static deployment.',
+    },
+  ],
+  challenges: [
+    {
+      challenge:
+        'Touch scrolling could miss events and make the bee jump or drift away from the story path.',
+      solution:
+        'Used a continuous requestAnimationFrame polling loop and getBoundingClientRect-aware positioning to keep the bee synchronized on mobile.',
+    },
+    {
+      challenge:
+        'Ambient noise or an immediate microphone trigger could extinguish candles unintentionally.',
+      solution:
+        'Added a 700ms startup delay, a 160ms sustained-blow threshold in the 60Hz–600Hz band, and a 1.5s cooldown between candles.',
+    },
+    {
+      challenge:
+        'Background music could clash with chapter video playback, while the full player crowded small screens.',
+      solution:
+        'Connected video playback events to pause and resume the turntable, and added a compact, auto-collapsing mobile mini-player.',
+    },
+    {
+      challenge:
+        'Large media payloads and private personal content were not appropriate for a public repository.',
+      solution:
+        'Optimized oversized assets and replaced private photos, video, and personal text with generated pastel placeholders.',
+    },
+  ],
+  lessons: [
+    'Combining requestAnimationFrame with SVG getPointAtLength can deliver smoother cross-browser path animation than relying only on scroll events on mobile.',
+    'Browser media and microphone APIs need explicit user gestures and graceful fallbacks to avoid leaving visitors stuck.',
+    'Separating private personal content from reusable project structure early helps keep public repositories clean.',
+  ],
+  resources: {
+    live: 'https://tehrimm.github.io/Memories/',
+    source: 'https://github.com/tehrimm/Memories',
+    documentation: 'https://github.com/tehrimm/Memories#readme',
+  },
+};
+
 const PLACEHOLDER_PROJECTS = [
   {
-    id: 'lorem-project-02',
+    id: 'lorem-project-03',
     category: 'Full-Stack',
     icon: Layers,
     heroGradient: 'from-teal-500/40 via-cyan-600/30 to-blue-600/40',
   },
   {
-    id: 'lorem-project-03',
+    id: 'lorem-project-04',
     category: 'Game Dev',
     icon: Gamepad2,
     heroGradient: 'from-rose-600/40 via-orange-500/30 to-amber-500/40',
   },
   {
-    id: 'lorem-project-04',
+    id: 'lorem-project-05',
     category: 'UI/UX',
     icon: Layout,
     heroGradient: 'from-indigo-600/40 via-purple-600/30 to-pink-500/40',
   },
   {
-    id: 'lorem-project-05',
+    id: 'lorem-project-06',
     category: 'UI/UX',
     icon: Zap,
     heroGradient: 'from-cyan-500/40 via-blue-600/30 to-indigo-600/40',
   },
   {
-    id: 'lorem-project-06',
+    id: 'lorem-project-07',
     category: 'Mobile & AI',
     icon: Compass,
     heroGradient: 'from-emerald-500/40 via-teal-500/30 to-sky-500/40',
@@ -271,14 +453,15 @@ const PLACEHOLDER_PROJECTS = [
 
 export const PROJECTS = [
   HIDDEN_PANTRY,
+  MEMORIES,
   ...PLACEHOLDER_PROJECTS.map((project, index) => {
-    const projectNumber = String(index + 2).padStart(2, '0');
+    const projectNumber = String(index + 3).padStart(2, '0');
 
     return {
       ...project,
       title: `Lorem Ipsum ${projectNumber}`,
       year: 'Coming soon',
-      featured: index < 3,
+      featured: index < 2,
       badge: null,
       tagline: LOREM_SHORT,
       intro: LOREM_LONG,

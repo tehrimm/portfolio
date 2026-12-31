@@ -7,6 +7,7 @@ import {
   Sparkles,
   ExternalLink,
   Code2,
+  FileText,
   ShoppingBag,
 } from 'lucide-react';
 import { LineSidebar } from '../components/projects/LineSidebar';
@@ -307,7 +308,11 @@ export function ProjectDetailPage({
                 >
                   {activeProject.gallery.map((item) => (
                     item.hifi && item.wireframe ? (
-                      <TiltedGalleryCard key={item.label} item={item} />
+                      <TiltedGalleryCard
+                        key={item.label}
+                        item={item}
+                        orientation={activeProject.galleryOrientation}
+                      />
                     ) : (
                       <article
                         key={item.label}
@@ -395,6 +400,7 @@ export function ProjectDetailPage({
             <div className="flex flex-wrap gap-3">
               {!activeProject.resources.live &&
                 !activeProject.resources.source &&
+                !activeProject.resources.documentation &&
                 !activeProject.resources.playStore &&
                 !activeProject.resources.status && (
                 <p className="text-sm text-zinc-400">
@@ -420,6 +426,16 @@ export function ProjectDetailPage({
                   className="border-glow inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium text-white border border-white/15 bg-white/[0.04] hover:bg-white/[0.1]"
                 >
                   <Code2 className="w-4 h-4" /> View Source Code
+                </a>
+              )}
+              {activeProject.resources.documentation && (
+                <a
+                  href={activeProject.resources.documentation}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="border-glow inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium text-white border border-white/15 bg-white/[0.04] hover:bg-white/[0.1]"
+                >
+                  <FileText className="w-4 h-4" /> Read Documentation
                 </a>
               )}
               {activeProject.resources.playStore && (

@@ -125,6 +125,10 @@
   scroll-snap-stop: always;
 }
 
+.tilted-gallery-item--landscape {
+  flex-basis: min(86vw, 560px);
+}
+
 .tilted-gallery-card {
   --card-tilt-x: 0deg;
   --card-tilt-y: 0deg;
@@ -146,6 +150,10 @@
     transform 220ms ease,
     box-shadow 220ms ease;
   box-shadow: 0 22px 48px -26px rgba(0, 0, 0, 0.85);
+}
+
+.tilted-gallery-card--landscape {
+  aspect-ratio: 16 / 9;
 }
 
 .tilted-gallery-card:hover,
