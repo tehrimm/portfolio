@@ -119,3 +119,291 @@
 .animate-fade-in {
   animation: fadeIn 0.4s ease-out both;
 }
+
+@property --atmosphere-one {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #4c1d95;
+}
+
+@property --atmosphere-two {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #7c3aed;
+}
+
+@property --atmosphere-three {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #0ea5e9;
+}
+
+@property --atmosphere-glint {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #c084fc;
+}
+
+@property --atmosphere-accent {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #38bdf8;
+}
+
+.gradient-atmosphere {
+  isolation: isolate;
+  transition:
+    --atmosphere-one 1.8s ease,
+    --atmosphere-two 1.8s ease,
+    --atmosphere-three 1.8s ease,
+    --atmosphere-glint 1.8s ease,
+    --atmosphere-accent 1.8s ease;
+}
+
+.atmosphere-wash {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.58;
+  filter: blur(72px);
+  will-change: transform;
+}
+
+.atmosphere-wash--one {
+  top: -34vh;
+  left: -22vw;
+  width: 76vw;
+  height: 92vh;
+  background: radial-gradient(
+    ellipse at 45% 48%,
+    color-mix(in srgb, var(--atmosphere-one) 72%, transparent),
+    color-mix(in srgb, var(--atmosphere-glint) 20%, transparent) 43%,
+    transparent 74%
+  );
+  animation: atmosphereDriftOne 27s ease-in-out infinite;
+}
+
+.atmosphere-wash--two {
+  top: 2vh;
+  right: -25vw;
+  width: 78vw;
+  height: 86vh;
+  opacity: 0.48;
+  background: radial-gradient(
+    ellipse at 42% 45%,
+    color-mix(in srgb, var(--atmosphere-two) 68%, transparent),
+    color-mix(in srgb, var(--atmosphere-accent) 20%, transparent) 44%,
+    transparent 74%
+  );
+  animation: atmosphereDriftTwo 32s ease-in-out infinite;
+}
+
+.atmosphere-wash--three {
+  bottom: -48vh;
+  left: 12vw;
+  width: 84vw;
+  height: 85vh;
+  opacity: 0.4;
+  background: radial-gradient(
+    ellipse at 48% 38%,
+    color-mix(in srgb, var(--atmosphere-three) 66%, transparent),
+    color-mix(in srgb, var(--atmosphere-two) 18%, transparent) 46%,
+    transparent 75%
+  );
+  animation: atmosphereDriftThree 36s ease-in-out infinite;
+}
+
+.atmosphere-wash--four {
+  top: 28vh;
+  left: 27vw;
+  width: 48vw;
+  height: 48vh;
+  opacity: 0.34;
+  background: radial-gradient(
+    ellipse at 52% 50%,
+    color-mix(in srgb, var(--atmosphere-glint) 50%, transparent),
+    color-mix(in srgb, var(--atmosphere-one) 22%, transparent) 48%,
+    transparent 76%
+  );
+  filter: blur(95px);
+  animation: atmosphereDriftFour 24s ease-in-out infinite;
+}
+
+.atmosphere-rays {
+  position: absolute;
+  inset: -20%;
+  opacity: 0.38;
+  background:
+    linear-gradient(
+      116deg,
+      transparent 31%,
+      color-mix(in srgb, var(--atmosphere-glint) 5%, transparent) 39%,
+      transparent 48%
+    ),
+    linear-gradient(
+      119deg,
+      transparent 44%,
+      color-mix(in srgb, var(--atmosphere-accent) 4%, transparent) 51%,
+      transparent 58%
+    );
+  animation: rayDrift 38s ease-in-out infinite alternate;
+}
+
+.atmosphere-dapple {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.9;
+  overflow: visible;
+}
+
+.dapple-float {
+  transform-box: fill-box;
+  transform-origin: center;
+  will-change: transform;
+}
+
+.dapple-float--one {
+  animation: dappleDriftOne 23s ease-in-out infinite;
+}
+
+.dapple-float--two {
+  animation: dappleDriftTwo 28s ease-in-out infinite;
+}
+
+.dapple-float--three {
+  animation: dappleDriftThree 31s ease-in-out infinite;
+}
+
+.dapple-float--four {
+  animation: dappleDriftFour 26s ease-in-out infinite;
+}
+
+.atmosphere-cursor-glow {
+  position: absolute;
+  inset: 0;
+  opacity: 0.42;
+  mix-blend-mode: screen;
+  background: radial-gradient(
+    ellipse 22rem 19rem at calc(50vw + var(--pointer-x, 0px)) calc(50vh + var(--pointer-y, 0px)),
+    color-mix(in srgb, var(--atmosphere-glint) 20%, transparent),
+    color-mix(in srgb, var(--atmosphere-accent) 8%, transparent) 42%,
+    transparent 74%
+  );
+}
+
+.atmosphere-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)' opacity='.7'/%3E%3C/svg%3E");
+}
+
+.atmosphere-particle {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  opacity: 0;
+  background: var(--atmosphere-glint);
+  box-shadow: 0 0 9px 2px color-mix(in srgb, var(--atmosphere-glint) 55%, transparent);
+  animation: particleDrift 14s ease-in-out infinite;
+}
+
+.atmosphere-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 45%, transparent 22%, rgba(7, 7, 11, 0.28) 100%),
+    linear-gradient(to bottom, rgba(7, 7, 11, 0.22), transparent 30%, transparent 68%, rgba(7, 7, 11, 0.8));
+}
+
+@keyframes atmosphereDriftOne {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(4vw, 3vh, 0) scale(1.08); }
+}
+
+@keyframes atmosphereDriftTwo {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1.04); }
+  50% { transform: translate3d(-4vw, 5vh, 0) scale(0.96); }
+}
+
+@keyframes atmosphereDriftThree {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-3vw, -4vh, 0) scale(1.06); }
+}
+
+@keyframes atmosphereDriftFour {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(0.96); }
+  50% { transform: translate3d(3vw, -3vh, 0) scale(1.06); }
+}
+
+@keyframes rayDrift {
+  from { transform: translate3d(-1.5%, -1%, 0); }
+  to { transform: translate3d(1.5%, 1%, 0); }
+}
+
+@keyframes dappleDriftOne {
+  0%, 100% {
+    transform: translate3d(calc(var(--parallax-x, 0px) * -0.5), calc(var(--parallax-y, 0px) * -0.4), 0) rotate(-1deg);
+  }
+  50% {
+    transform: translate3d(calc(var(--parallax-x, 0px) * -0.5 + 7px), calc(var(--parallax-y, 0px) * -0.4 + 5px), 0) rotate(1deg);
+  }
+}
+
+@keyframes dappleDriftTwo {
+  0%, 100% {
+    transform: translate3d(calc(var(--parallax-x, 0px) * 0.55), calc(var(--parallax-y, 0px) * 0.45), 0) rotate(1deg);
+  }
+  50% {
+    transform: translate3d(calc(var(--parallax-x, 0px) * 0.55 - 6px), calc(var(--parallax-y, 0px) * 0.45 + 4px), 0) rotate(-1deg);
+  }
+}
+
+@keyframes dappleDriftThree {
+  0%, 100% {
+    transform: translate3d(calc(var(--parallax-x, 0px) * -0.35), calc(var(--parallax-y, 0px) * 0.6), 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(calc(var(--parallax-x, 0px) * -0.35 + 5px), calc(var(--parallax-y, 0px) * 0.6 - 4px), 0) rotate(1deg);
+  }
+}
+
+@keyframes dappleDriftFour {
+  0%, 100% {
+    transform: translate3d(calc(var(--parallax-x, 0px) * 0.4), calc(var(--parallax-y, 0px) * -0.5), 0) rotate(-1deg);
+  }
+  50% {
+    transform: translate3d(calc(var(--parallax-x, 0px) * 0.4 - 5px), calc(var(--parallax-y, 0px) * -0.5 + 6px), 0) rotate(1deg);
+  }
+}
+
+@keyframes particleDrift {
+  0%, 100% { opacity: 0; transform: translate3d(0, 0, 0) scale(0.7); }
+  28%, 72% { opacity: 0.46; }
+  50% { opacity: 0.72; transform: translate3d(8px, -16px, 0) scale(1.2); }
+}
+
+@media (max-width: 640px) {
+  .atmosphere-wash {
+    filter: blur(52px);
+  }
+
+  .atmosphere-rays {
+    opacity: 0.22;
+  }
+
+  .atmosphere-dapple {
+    opacity: 0.64;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atmosphere-wash,
+  .atmosphere-rays,
+  .dapple-float,
+  .atmosphere-particle {
+    animation: none !important;
+  }
+}
