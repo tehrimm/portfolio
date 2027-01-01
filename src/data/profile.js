@@ -1,4 +1,6 @@
-const PUBLIC_BASE_URL = import.meta.env.BASE_URL;
+const PUBLIC_BASE_URL = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
 
 export const PROFILE = {
   name: 'Tehrim Maqbool',
